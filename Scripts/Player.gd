@@ -165,7 +165,7 @@ func move(delta):
 	# Check the entire destination step, including edges between grid positions.
 	ray.target_position = input_direction * TILE_SIZE
 	ledge_ray.target_position = step
-	door_ray.target_position = step
+	door_ray.target_position = input_direction * TILE_SIZE
 	inside_door_ray.target_position = step
 	item_ray.target_position = step
 	ray.force_raycast_update()
@@ -200,13 +200,13 @@ func move(delta):
 		entering_door = true
 		percent_moved_to_next_tile = 0.0
 		emit_signal("player_entering_door_signal")
-		if inside_door_ray.is_colliding():
+		if inside_door_ray.is_colliding() and not door_ray.is_colliding():
 			percent_moved_to_next_tile = 1.0
 	# --- Door ---
 	elif entering_door:
 		percent_moved_to_next_tile += walk_speed * delta 
 		if percent_moved_to_next_tile >= 1.0:
-			if not inside_door_ray.is_colliding():
+			if door_ray.is_colliding() or not inside_door_ray.is_colliding():
 				position = initial_position + input_direction * TILE_SIZE
 			sprite.position = Vector2(16,0)
 			camera.position = Vector2(8, 8)

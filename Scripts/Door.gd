@@ -25,6 +25,14 @@ func _ready():
 	player.connect("player_entered_door_signal", Callable(self, "close_door"))
 
 func enter_door():
+	# The movement ray can reach a door before the body overlaps its area.
+	# Select the actual doorway hit, rather than waiting for body_entered.
+	var player = Utils.get_player()
+	var target = player.door_ray.get_collider()
+	if target == null:
+		target = player.inside_door_ray.get_collider()
+	if target == self:
+		player_entered = true
 	if player_entered:
 		anim_player.play("OpenDoor")
 	
