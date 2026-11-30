@@ -25,6 +25,14 @@ func _ready():
 	player.connect("player_entered_door_signal", Callable(self, "close_door"))
 
 func enter_door():
+	# The movement ray can reach a door before the body overlaps its area.
+	# Select the actual doorway hit, rather than waiting for body_entered.
+	var player = Utils.get_player()
+	var target = player.door_ray.get_collider()
+	if target == null:
+		target = player.inside_door_ray.get_collider()
+	if target == self:
+		player_entered = true
 	if player_entered:
 		anim_player.play("OpenDoor")
 	
@@ -42,9 +50,18 @@ func door_closed():
 			Utils.get_scene_manager().transition_to_scene(next_scene_path, spawn_location, spawn_direction)
 
 
-func _on_body_entered(_body: Node2D) -> void:
-	player_entered = true
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		player_entered = true
 
 
-func _on_body_exited(_body: Node2D) -> void:
-	player_entered = false
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		player_entered = false
+
+# Older inherited doors in Town still use these signal names.
+func _on_Door_body_entered(body: Node2D) -> void:
+	_on_body_entered(body)
+
+func _on_Door_body_exited(body: Node2D) -> void:
+	_on_body_exited(body)

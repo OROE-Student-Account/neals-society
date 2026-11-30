@@ -3,12 +3,27 @@ extends Node
 # Declare member variables here. Examples:
 # var a = 2
 # var b = "text"
+var seen_question_ids: Dictionary = {}
+var last_question_by_grade: Dictionary = {}
 
+# Testing only: set false to keep working quest progress between editor runs.
+# Saved slots are not changed; loading one restores its saved progress.
+@export var reset_quest_progress_in_editor := true
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	reset_scenes()
+	if OS.has_feature("editor") and reset_quest_progress_in_editor:
+		reset_quest_progress()
+		reset_scenes()
 	# pass
+
+func reset_quest_progress() -> void:
+	var definitions = load_json_file("res://GrammariteData/Quests.json")
+	var quests: Array = []
+	for _quest in definitions:
+		quests.append({"Progress": "Incoming"})
+	# Replacing each entry also clears lesson steps, reward flags, and signs.
+	save_json_file("res://Data/Quests.json", quests)
 
 func reset_scenes():
 	var scenes = load_json_file("res://Data/Scenes.json")
@@ -28,7 +43,16 @@ func reset_scenes():
 			for obstacle in town["Obstacles"]:
 				town["Obstacles"][obstacle]["Broken"] = false
 	
+	var quests = load_json_file("res://GrammariteData/Quests.json")
+	# breaks quest objects because they should only appear on quest accept
+	for quest in quests:
+		if quest.has("Load"):
+			scenes[quest["Load"]["Scene"]]["Obstacles"][quest["Load"]["Node"]]["Broken"] = true
+	
 	save_json_file("res://Data/Scenes.json", scenes)
+	
+	var shops = load_json_file("res://GrammariteData/Shop.json")
+	save_json_file("res://Data/Shop.json", shops)
 
 
 func get_player():
@@ -92,10 +116,20 @@ func get_item_data(item_name):
 
 
 func check_item_picked_up(item: String, scene = "Town"):
-	return load_json_file("res://Data/Scenes.json")[scene]["Items"][item]["Collected"]
+	var data = load_json_file("res://Data/Scenes.json")
+	# New rooms and newly placed items have not been collected yet.
+	return data.get(scene, {}).get("Items", {}).get(item, {}).get("Collected", false)
+
 func update_item_picked_up(item: String, value: bool, scene = "Town"):
 	var data = load_json_file("res://Data/Scenes.json")
+	if not data.has(scene):
+		data[scene] = {}
+	if not data[scene].has("Items"):
+		data[scene]["Items"] = {}
+	if not data[scene]["Items"].has(item):
+		data[scene]["Items"][item] = {}
 	data[scene]["Items"][item]["Collected"] = value
+
 	save_json_file("res://Data/Scenes.json", data)
 
 func check_trainer_attacked(node_name: String, scene = "Town"):
@@ -233,22 +267,91 @@ func set_last_center(num: int):
 func get_last_center():
 	return load_json_file("res://GrammariteData/OtherStuff.json")["GCLocations"][load_json_file("res://Data/OtherStuff.json")["Last Grammarite Center"]]
 
+func get_shop():
+	var shops = load_json_file("res://Data/Shop.json")
+	var last_center = load_json_file("res://Data/OtherStuff.json")["Last Grammarite Center"]
+	return shops[last_center]
+func set_shop(new_stock):
+	var shops = load_json_file("res://Data/Shop.json")
+	var last_center = load_json_file("res://Data/OtherStuff.json")["Last Grammarite Center"]
+	shops[last_center] = new_stock
+	save_json_file("res://Data/Shop.json", shops)
+
 
 func load_quests():
 	var quest_info = load_json_file("res://GrammariteData/Quests.json")
 	var quest_details = load_json_file("res://Data/Quests.json")
+	# Older save slots predate newly added quests. Keep their existing progress.
+	if quest_details.size() < quest_info.size():
+		while quest_details.size() < quest_info.size():
+			quest_details.append({"Progress": "Incoming"})
+		save_json_file("res://Data/Quests.json", quest_details)
 	
 	var quests = []
 	
 	for i in range(len(quest_info)):
 		var quest = quest_details[i]
-		if quest["Progress"] == "Started":
+		if quest["Progress"] != "Unstarted":
+			quest["ID"] = i
 			var add_quest = quest_info[i]
 			add_quest["Details"] = quest
 			quests.append(add_quest)
 	
 	return quests
-
+func set_quest_progress(prog: String, id: int):
+	var quests = load_json_file("res://Data/Quests.json")
+	quests[id]["Progress"] = prog
+	save_json_file("res://Data/Quests.json", quests)
+func update_quest_objective(id: int, objective_index: int, is_complete: bool) -> void:
+	var quests = load_json_file("res://Data/Quests.json")
+	var quest_save = quests[id]
+	
+	# Make sure this quest actually uses the boolean array
+	if quest_save.has("Objectives") and objective_index < quest_save["Objectives"].size():
+		quest_save["Objectives"][objective_index] = is_complete
+		save_json_file("res://Data/Quests.json", quests)
+		
+		# See if this change finishes the quest!
+		_check_quest_completion(id)
+func update_quest_count(id: int, amount: int = 1) -> void:
+	var quests = load_json_file("res://Data/Quests.json")
+	var quest_save = quests[id]
+	
+	# Initialize the count if it doesn't exist yet
+	if not quest_save.has("Count"):
+		quest_save["Count"] = 0
+		
+	quest_save["Count"] += amount
+	save_json_file("res://Data/Quests.json", quests)
+	
+	# See if we hit the required number!
+	_check_quest_completion(id)
+func _check_quest_completion(id: int) -> void:
+	var quests_save = load_json_file("res://Data/Quests.json")
+	var quests_info = load_json_file("res://GrammariteData/Quests.json")
+	
+	var save_data = quests_save[id]
+	var static_data = quests_info[id]
+	
+	var objectives_met = true
+	var count_met = true
+	
+	# 1. Check boolean objectives (if they exist)
+	if save_data.has("Objectives"):
+		for obj_status in save_data["Objectives"]:
+			if obj_status == false:
+				objectives_met = false
+				break # One false objective ruins the batch
+				
+	# 2. Check the count (if a RequiredCount is specified in the static data)
+	if static_data.has("RequiredCount"):
+		var current_count = save_data.get("Count", 0)
+		if current_count < static_data["RequiredCount"]:
+			count_met = false
+			
+	# 3. If both conditions are satisfied, mark it complete!
+	if objectives_met and count_met and save_data["Progress"] != "Rewarding"  and save_data["Progress"] != "Completed":
+		set_quest_progress("Rewarding", id)
 
 func get_recipe(shard1, shard2):
 	var recipes = load_json_file("res://GrammariteData/Recipes.json")
@@ -309,8 +412,8 @@ var alphabet = "abcdefghijklmnopqrstuvwxyz"
 var vowels = "aeiou"
 var consonants = "bcdfghjklmnpqrstvwxyz"
 var punctuation = "?!.,;:-\"' "
-func get_question():
-	
+func get_question(): 
+	var seen_question_ids: Dictionary = {}
 	# Get the question
 	var type_of_question = question_list.pick_random()
 	var questions = load_json_file("res://GrammariteData/Questions.json")[type_of_question]
@@ -444,17 +547,102 @@ func get_question():
 
 
 
+func get_question_by_grade(grade: int) -> Dictionary:
+	var path = "res://GrammariteData/Questions_Grade%d.json" % grade
+	var bank = load_json_file(path)
+
+	if not bank is Dictionary:
+		push_warning("Question bank could not be loaded: " + path)
+		return {}
+
+	var categories = ["Vocabulary", "Syntax", "Punctuation"]
+	var eligible = []
+
+	for category in categories:
+		if not bank.has(category):
+			continue
+
+		for q in bank[category]:
+			if int(q.get("Grade", 0)) == grade and not seen_question_ids.has(q["ID"]):
+				eligible.append({
+					"type": category,
+					"data": q
+				})
+
+	if eligible.is_empty():
+		# Reuse this grade's reviewed pool after every question has been shown.
+		# Keep other grades' history intact, and avoid a repeat across cycles.
+		for category in categories:
+			for q in bank.get(category, []):
+				if int(q.get("Grade", 0)) != grade: continue
+				seen_question_ids.erase(q["ID"])
+				eligible.append({"type": category, "data": q})
+		if eligible.is_empty():
+			push_warning("No questions for Grade " + str(grade))
+			return {}
+		if eligible.size() > 1:
+			eligible = eligible.filter(func(entry): return entry.data["ID"] != last_question_by_grade.get(grade, ""))
+
+	var selected = eligible.pick_random()
+	var item = selected["data"]
+
+	seen_question_ids[item["ID"]] = true
+	last_question_by_grade[grade] = item["ID"]
+
+	var options: Array = [item["Answer"]]
+	options.append_array(item["Distractors"])
+	options.shuffle()
+
+	print("Grade: ", grade, " | Category: ", selected["type"])
+
+	return {
+		"ID": item["ID"],
+		"Question": item["Question"],
+		"Explanation": item.get("Explanation", ""),
+		"Answer": options.find(item["Answer"]),
+		"Type": selected["type"],
+		"Options": options
+	}
+
+
+
+# Exported game resources are read-only. Keep editor data in its existing
+# location, and seed writable user data from the bundled defaults on first use.
+var _storage_root := "user://"
+var use_user_storage := not OS.has_feature("editor")
+
+func _storage_path(file_path: String) -> String:
+	if use_user_storage and (file_path.begins_with("res://Data/") or file_path.begins_with("res://Saves/")):
+		return _storage_root.path_join(file_path.trim_prefix("res://"))
+	return file_path
+
 func save_json_file(file_path, data):
-	var file = FileAccess.open(file_path, FileAccess.WRITE)
-	var json_string = JSON.stringify(data, "\t")  # "\t" adds good formatting with tabs
-	file.store_string(json_string)
+	var path := _storage_path(file_path)
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("Cannot save JSON: " + path)
+		return
+	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
 
 func load_json_file(file_path):
-	var file = FileAccess.open(file_path, FileAccess.READ)
+	var path := _storage_path(file_path)
+	if path != file_path and not FileAccess.file_exists(path) and FileAccess.file_exists(file_path):
+		var bundled = FileAccess.open(file_path, FileAccess.READ)
+		var defaults = JSON.parse_string(bundled.get_as_text())
+		bundled.close()
+		save_json_file(file_path, defaults)
+	var file = FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error("Cannot load JSON: " + path)
+		return null
 	var json = JSON.new()
-	json.parse(file.get_as_text())
+	var result = json.parse(file.get_as_text())
 	file.close()
+	if result != OK:
+		push_error("Invalid JSON: " + path)
+		return null
 	return json.data
 
 
@@ -470,7 +658,15 @@ var data_file_names = [
 func save_to_save_slot(num: int):
 	var slot_path = "res://Saves/"+str(num)+"/"
 	for file_name in data_file_names:
-		save_json_file(slot_path+file_name+".json", load_json_file("res://Data/"+file_name+".json"))
+		var data = load_json_file("res://Data/"+file_name+".json")
+		if file_name == "OtherStuff":
+			var manager = get_node_or_null("/root/SceneManager")
+			if manager != null and manager.get_node("CurrentScene").get_child_count() > 0:
+				var current = manager.get_node("CurrentScene").get_child(0)
+				var player = get_player()
+				if player != null:
+					data["SavedLocation"] = {"Scene": current.scene_file_path, "x": player.position.x, "y": player.position.y, "Facing": player.facing_direction}
+		save_json_file(slot_path+file_name+".json", data)
 func load_slot(num: int):
 	var slot_path = "res://Saves/"+str(num)+"/"
 	for file_name in data_file_names:
@@ -515,12 +711,12 @@ func fill_empty_slot(num: int):
 	save_json_file(slot_path+"Scenes.json", scenes)
 	
 	
-	save_json_file(slot_path+"OtherStuff.json", {"Last Grammarite Center": 0.0})
+	save_json_file(slot_path+"OtherStuff.json", {"Last Grammarite Center": 0.0, "Rival Name": "Rival"})
 	
 	var quests = []
 	var quest_details = load_json_file("res://GrammariteData/Quests.json")
 	for i in range(len(quest_details)):
-		quests.append({"Progess": "None"})
+		quests.append({"Progress": "Incoming"})
 	save_json_file(slot_path+"Quests.json", quests)
 	
 	var bookshelf = []

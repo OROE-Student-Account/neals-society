@@ -72,11 +72,9 @@ func display_current_node():
 
 	# If no text, run functions and end
 	if current_node.text == "":
-		var function = current_node.function
+		var function = current_node.function.strip_edges()
 		var tar_node = target_node 
 		var args = current_node.args
-		if current_node.is_end_node:
-			dialogue_ended.emit()
 		end_dialogue()
 		
 		# Execute any function associated with this node
@@ -84,7 +82,7 @@ func display_current_node():
 			if tar_node.has_method(function):
 				tar_node.callv(function, args)
 			else:
-				print("DialogueManager: Function not found on target node")
+				print("DialogueManager: Function f("+function+") not found on target node 1")
 		
 		return
 	
@@ -129,8 +127,6 @@ func show_options():
 	
 	# Check if this is an end node
 	if current_node.is_end_node or children.size() == 0:
-		if current_node.is_end_node:
-			dialogue_ended.emit()
 		end_dialogue()
 		return
 	
@@ -155,30 +151,31 @@ func _input(event):
 	if Utils.get_scene_manager().menu.screen_loaded == Utils.get_scene_manager().menu.ScreenLoaded.NAMING:
 		return
 	if screen_loaded == ScreenLoaded.DIALOGUE:
+		# Keep dialogue input from also interacting with world objects.
+		get_viewport().set_input_as_handled()
 		if dialogue_state == DialogueState.SHOWING_TEXT:
 			# Waiting for Z to advance to options
 			if event.is_action_pressed("z"):
 				if current_node.is_end_node:
-					var function = current_node.function
+					var function = current_node.function.strip_edges()
 					var tar_node = target_node 
 					var args = current_node.args
 					end_dialogue()
-					dialogue_ended.emit()
 					
 					# Execute any function associated with this node
 					if function != "" and tar_node != null:
 						if tar_node.has_method(function):
 							tar_node.callv(function, args)
 						else:
-							print("DialogueManager: Function not found on target node")
+							print("DialogueManager: Function f("+function+") not found on target node 2")
 					return
 				
 				# Execute any function associated with this node
 				elif current_node.function != "" and target_node != null:
-					if target_node.has_method(current_node.function):
-						target_node.callv(current_node.function, current_node.args)
+					if target_node.has_method(current_node.function.strip_edges()):
+						target_node.callv(current_node.function.strip_edges(), current_node.args)
 					else:
-						print("DialogueManager: Function not found on target node")
+						print("DialogueManager: Function f("+current_node.function+") not found on target node 3")
 				
 				show_options()
 		
@@ -213,5 +210,8 @@ func end_dialogue():
 	
 	var player = Utils.get_player()
 	player.set_physics_process(true)
+	player.anim_state.start("Idle")
 	player.anim_tree.active = true
 	player.player_state = player.PlayerState.IDLE
+	# Every exit, including a node without children, releases sign cooldowns.
+	dialogue_ended.emit()

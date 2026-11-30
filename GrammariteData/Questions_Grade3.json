@@ -1,0 +1,83 @@
+{
+  "Punctuation": [
+	{
+	  "Answer": ".",
+	  "Difficulty": "Low",
+	  "Distractors": [
+		"?",
+		"!",
+        ","
+	  ],
+	  "Grade": 3.0,
+	  "ID": "G3-PUN-001",
+	  "Question": "Which punctuation mark belongs at the underscore? \"The river flows into the ocean_\"",
+	  "Standard": "L.3.2",
+	  "Topic": "Statements and periods",
+	  "Explanation": "This sentence makes a statement. A calm statement ends with a period."
+	}
+  ],
+  "Syntax": [
+	{
+	  "Answer": "rabbit",
+	  "Difficulty": "Low",
+	  "Distractors": [
+		"The",
+		"hops",
+        "none"
+	  ],
+	  "Grade": 3.0,
+	  "ID": "G3-SYN-001",
+	  "Question": "Which word is the noun in this sentence? \"The rabbit hops.\"",
+	  "Standard": "L.3.1a",
+	  "Topic": "Identifying nouns",
+	  "Explanation": "Rabbit is a noun. A noun names a person, place, thing, or animal."
+	},
+	{
+	  "Answer": "swim",
+	  "Difficulty": "Low",
+	  "Distractors": [
+		"Turtles",
+		"slowly",
+        "none"
+	  ],
+	  "Grade": 3.0,
+	  "ID": "G3-SYN-006",
+	  "Question": "Which word is the action verb in this sentence? \"Turtles swim slowly.\"",
+	  "Standard": "L.3.1a",
+	  "Topic": "Identifying verbs",
+	  "Explanation": "Swim is the action verb. It tells what the turtles do."
+	}
+  ],
+  "Vocabulary": [
+	{
+	  "Answer": "Shook",
+	  "Difficulty": "Low",
+	  "Distractors": [
+		"Laughed",
+		"Slept",
+        "Jumped"
+	  ],
+	  "Grade": 3.0,
+	  "ID": "G3-VOC-001",
+	  "Question": "The puppy trembled during the thunderstorm. What does \"trembled\" mean?",
+	  "Standard": "L.3.4a",
+	  "Topic": "Context clues — feelings",
+	  "Explanation": "Trembled means shook. The thunderstorm made the puppy shake with fear."
+	},
+	{
+	  "Answer": "Very happy",
+	  "Difficulty": "Low",
+	  "Distractors": [
+		"Very tired",
+		"Very angry",
+        "Very hungry"
+	  ],
+	  "Grade": 3.0,
+	  "ID": "G3-VOC-002",
+	  "Question": "Mia was delighted when her cousin visited. What does \"delighted\" mean?",
+	  "Standard": "L.3.4a",
+	  "Topic": "Context clues — feelings",
+	  "Explanation": "Delighted means very happy. Mia was happy that her cousin came to visit."
+	}
+  ]
+}

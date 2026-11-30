@@ -90,6 +90,12 @@ func set_spawn(location: Vector2, direction: Vector2):
 	stop_input = false
 	percent_moved_to_next_tile = 0.0
 	input_direction = direction
+	if direction != Vector2.ZERO:
+		facing_direction = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN].find(direction)
+	sprite.position = Vector2(16, 0)
+	camera.position = Vector2(8, 8)
+	anim_tree.active = true
+	player_state = PlayerState.IDLE
 	position = location
 	initial_position = location
 	sprite.visible = true
@@ -156,9 +162,10 @@ func entered_door():
 
 func move(delta):
 	var step := input_direction * TILE_SIZE / 2
-	ray.target_position = step
+	# Check the entire destination step, including edges between grid positions.
+	ray.target_position = input_direction * TILE_SIZE
 	ledge_ray.target_position = step
-	door_ray.target_position = step
+	door_ray.target_position = input_direction * TILE_SIZE
 	inside_door_ray.target_position = step
 	item_ray.target_position = step
 	ray.force_raycast_update()
@@ -193,13 +200,13 @@ func move(delta):
 		entering_door = true
 		percent_moved_to_next_tile = 0.0
 		emit_signal("player_entering_door_signal")
-		if inside_door_ray.is_colliding():
+		if inside_door_ray.is_colliding() and not door_ray.is_colliding():
 			percent_moved_to_next_tile = 1.0
 	# --- Door ---
 	elif entering_door:
 		percent_moved_to_next_tile += walk_speed * delta 
 		if percent_moved_to_next_tile >= 1.0:
-			if not inside_door_ray.is_colliding():
+			if door_ray.is_colliding() or not inside_door_ray.is_colliding():
 				position = initial_position + input_direction * TILE_SIZE
 			sprite.position = Vector2(16,0)
 			camera.position = Vector2(8, 8)
@@ -246,6 +253,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		walk_speed = BASE_WALK_SPEED
 		jump_speed = BASE_JUMP_SPEED
 
+func set_initial_position(pos: Vector2):
+	initial_position = pos
 
 func animate(anim: String):
 	anim_tree.active = false

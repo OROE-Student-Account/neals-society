@@ -1,12 +1,21 @@
 [
 	{
-		"Name": "Test",
-		"Description": "Lorem Ipsum die valor sevar vitas mi amor",
-		"Reward": { "Type": "Item", "Amt": 1, "Name": "Potion" }
+		"Name": "Electrical Enterprise",
+		"Description": "Find the keycard to open electrical boxes, then fix signs around Tech Town.",
+		"Reward": { "Type": "Item", "Amt": 1, "Name": "Red Stamp" },
+		"Load": { "Node": "Electric Boxes", "Scene": "Town" },
+		
 	},
 	{
-		"Name": "Example Quest",
-		"Description": "Capture or kill 67 grammarites to and turn them into shards to complete this quest", 
-		"Reward": { "Type": "Money", "Amt": 10 }
-	}
+		"Name": "Deal with the brawl",
+		"Description": "Help Tom understand punctuation so he and Derek can stop arguing. Talk to Tom and correct his sentences.", 
+		"Reward": { "Type": "Money", "Amt": 100 },
+		"Load": { "Node": "Fighting Tech Town", "Scene": "Town" }
+	},
+	{
+		"Name": "Fix the signs",
+		"Description": "After helping Tom, correct the three Tech Town signs about pipe water, staying safe, and not running.",
+		"RequiredCount": 3
+	},
+ {"Name":"The Missing Storyteller","Description":"The Festival of Stories cannot begin without its Storyteller. Ask the villagers what they saw and bring their accounts to the organizer at Grawai’i’s festival green."}
 ]

@@ -1,6 +1,27 @@
 {
 	"Old Man Frost": { "Party": [ "Dog of Wood" ], "Levels": [ 2 ], "XP": 25, "Money": 4 },
 	"Old Man Ember": { "Party": [ "Cateraser" ], "Levels": [ 2 ], "XP": 25, "Money": 4 },
-	"Team rammarG Grunt": { "Party": [ "Lampert" ], "Levels": [ 4 ], "XP": 30, "Money": 5 },
-	"Chief Static": { "Party": [ "Lampert", "Ventomer" ], "Levels": [ 5, 5 ], "XP": 50, "Money": 10 }
+	"Team rammarG Beater": { "Party": [ "Poishrub" ], "Levels": [ 3 ], "XP": 60, "Money": 8 },
+	
+	"Chief Static": { "Party": [ "Lampert", "Ventomer", "Mechnant" ], "Levels": [ 8, 9, 10 ], "XP": 100, "Money": 15 },
+	
+	"Team rammarG Grunt": { "Party": [ "Ventomer", "Poishrub" ], "Levels": [ 2, 4 ], "XP": 50, "Money": 0 },
+	"Draven": { "Party": [ "Impaper" ], "Levels": [ 5 ], "XP": 40, "Money": 4 },
+	"Caisius": { "Party": [ "Impaper" ], "Levels": [ 4 ], "XP": 20, "Money": 3 },
+	"Commander Isold": { "Party": [ "Lampert", "Ventomer" ], "Levels": [ 1, 1, ], "XP": 100, "Money": 10 },
+	
+	
+	"No. 3 Pencil Guy": { "Party": [ "Pencilite" ], "Levels": [ 10 ], "XP": 80, "Money": 10 },
+	"Comma Cadet": { "Party": [ "Moustapler" ], "Levels": [ 10 ], "XP": 70, "Money": 12 },
+	"Appositive Adept": { "Party": [ "Impaper" ], "Levels": [ 11 ], "XP": 80, "Money": 14 },
+	"Semicolon Scholar": { "Party": [ "Scrawlking" ], "Levels": [ 12 ], "XP": 90, "Money": 16 },
+	"Grammar Graduate": { "Party": [ "Scrawlaive" ], "Levels": [ 14 ], "XP": 100, "Money": 18 },
+	"Punctuation Pupil": { "Party": [ "Pencilite" ], "Levels": [ 13 ], "XP": 90, "Money": 16 },
+	"Clause Coach": { "Party": [ "Scrawlking" ], "Levels": [ 15 ], "XP": 110, "Money": 20 },
+	"Kom Ma-King": { "Party": [ "Scrawlking", "Scrawlaive" ], "Levels": [ 18, 20 ], "XP": 250, "Money": 40 },
+	"Grawaii Canoe Racer": { "Party": [ "Monethy" ], "Levels": [ 1 ], "XP": 10, "Money": 5 },
+	"Grawaii Trail Keeper": { "Party": [ "Scrawlaive" ], "Levels": [ 1 ], "XP": 12, "Money": 6 },
+	"Grawaii Archive Scout": { "Party": [ "Impaper" ], "Levels": [ 1 ], "XP": 6, "Money": 8 },
+
+	"Grawaii Grammaster": { "Party": [ "Scrawlking", "Lexmen" ], "Levels": [ 22, 24 ], "XP": 250, "Money": 45, "Moves": [ ["Syntax Slit", "Period Punch", "Lab Report", "Papercut"], ["Intellectual Impass", "Heavy Research", "Shakespearean Stymie", "Papercut"] ] },
 }

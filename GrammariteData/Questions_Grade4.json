@@ -1,0 +1,83 @@
+{
+  "Punctuation": [
+	{
+	  "Answer": "?",
+	  "Difficulty": "Medium",
+	  "Distractors": [
+		"!",
+		".",
+        ":"
+	  ],
+	  "Grade": 4.0,
+	  "ID": "G4-PUN-070",
+	  "Question": "Which ending mark best shows a question? \"Where did you find the map_\"",
+	  "Standard": "L.4.3b",
+	  "Topic": "Punctuation for meaning and effect",
+	  "Explanation": "This sentence asks where the map was found. A question ends with a question mark."
+	}
+  ],
+  "Syntax": [
+	{
+	  "Answer": "was repairing",
+	  "Difficulty": "Medium",
+	  "Distractors": [
+		"is repairing",
+		"will be repairing",
+        "were repairing"
+	  ],
+	  "Grade": 4.0,
+	  "ID": "G4-SYN-001",
+	  "Question": "Choose the correct verb phrase. Yesterday at noon, Catputer ___ the broken clock.",
+	  "Standard": "L.4.1b",
+	  "Topic": "Progressive verb tenses: past, present, future",
+	  "Explanation": "Yesterday tells us this happened in the past. Was repairing shows an action happening then."
+	},
+	{
+	  "Answer": "small wooden",
+	  "Difficulty": "Medium",
+	  "Distractors": [
+		"wooden small",
+		"tiny enormous",
+        "wooden blue small"
+	  ],
+	  "Grade": 4.0,
+	  "ID": "G4-SYN-048",
+	  "Question": "Choose the natural adjective order: \"a ___ box\"",
+	  "Standard": "L.4.1d",
+	  "Topic": "Conventional adjective ordering",
+	  "Explanation": "Size usually comes before material. Small describes size; wooden describes material."
+	}
+  ],
+  "Vocabulary": [
+	{
+	  "Answer": "Extremely dry",
+	  "Difficulty": "Medium",
+	  "Distractors": [
+		"Covered in snow",
+		"Freshly planted",
+        "Very soft"
+	  ],
+	  "Grade": 4.0,
+	  "ID": "G4-VOC-003",
+	  "Question": "After days without rain, the soil near Concrete Jungle was parched. What does \"parched\" mean?",
+	  "Standard": "L.4.4a",
+	  "Topic": "Context clues",
+	  "Explanation": "Parched means extremely dry. Days without rain made the soil dry."
+	},
+	{
+	  "Answer": "Short",
+	  "Difficulty": "Medium",
+	  "Distractors": [
+		"Confusing",
+		"Loud",
+        "Unkind"
+	  ],
+	  "Grade": 4.0,
+	  "ID": "G4-VOC-004",
+	  "Question": "The teacher gave a brief explanation before class began. What does \"brief\" mean?",
+	  "Standard": "L.4.4a",
+	  "Topic": "Context clues",
+	  "Explanation": "Brief means short. The teacher gave a short explanation."
+	}
+  ]
+}

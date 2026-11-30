@@ -10,15 +10,12 @@ var pause = false
 @onready var question_screen = preload("res://Scenes/QuestionScreen.tscn")
 var questions: Node2D = null
 
-enum InputState { ACTION_BUTTONS, MOVE_LIST, WAITING, QUESTIONING, EATING }
+enum InputState { ACTION_BUTTONS, MOVE_LIST, WAITING, QUESTIONING, EATING, QUESTION_RESULT }
 var input_state = InputState.ACTION_BUTTONS
 
 
-const code = [ 
-	"ui_up", "ui_up", "ui_down", "ui_down", "ui_left", "ui_right", "ui_left", "ui_right", "x", "z" 
-]
-var prog = 0
 var ans = -1
+var active_question: Dictionary = {}
 
 # for the action buttons
 enum Buttons { FIGHT, SWITCH, ITEM, RUN }
@@ -36,10 +33,10 @@ const DISTANCE_BETWEEN_MOVES = 12
 const NUM_MOVES = 4
 
 const QUESTION_ARROW_POS = [
-	Vector2(70.5,105),
-	Vector2(158.5,105),
-	Vector2(70.5,137),
-	Vector2(158.5,137),
+	Vector2(-22,0),
+	Vector2(95,0),
+	Vector2(-22,35),
+	Vector2(95,35),
 ]
 
 @onready var info_text = $InfoText
@@ -70,7 +67,7 @@ func show_correct_menu():
 		grammarite_node.update_moves()
 		update_arrow_pos()
 		hide_info_text()
-	elif input_state == InputState.WAITING:
+	elif input_state == InputState.WAITING or input_state == InputState.QUESTION_RESULT:
 		$Buttons.visible = false
 		$MoveList.visible = false
 
@@ -89,12 +86,10 @@ func set_active_option():
 
 func ask_question():
 	questions = question_screen.instantiate()
-	var question = Utils.get_question()
+	var question = Utils.get_question_by_grade(5)
+	active_question = question.duplicate(true)
 	ans = question["Answer"]
-	questions.get_node("Question").text = question["Question"]
-	for i in range(4):
-		questions.get_node("Options/NinePatchRect"+str(i+1)+"/Label").text = question["Options"][i]
-	
+
 	var vite = questions.get_node("Vitamins")
 	vite.visible = true
 	if Utils.remove_from_inventory(question["Type"]+" Vitamin"):
@@ -106,17 +101,19 @@ func ask_question():
 	else:
 		vite.visible = false
 	Utils.get_scene_manager().add_child(questions)
-	
+	questions.set_question_text(question["Question"], question["Options"])
+
 	input_state = InputState.QUESTIONING
 	selected_button = 0
 	update_selected_option()
 	
 	
-	while input_state == InputState.QUESTIONING or input_state == InputState.EATING:
+	while input_state == InputState.QUESTIONING or input_state == InputState.EATING or input_state == InputState.QUESTION_RESULT:
 		if input_state == InputState.EATING:
 			if Utils.remove_from_inventory(question["Type"]+" Vitamin") or Utils.remove_from_inventory("Ultimate Vitamin"):
 				selected_button = question["Answer"]
-				input_state = InputState.WAITING
+				input_state = InputState.QUESTION_RESULT
+				await handle_question_result(true, question)
 			else:
 				input_state = InputState.QUESTIONING
 		else:
@@ -124,16 +121,22 @@ func ask_question():
 	
 	questions.queue_free()
 	questions = null
+	ans = -1
 	
 	return selected_button == question["Answer"]
 
+func handle_question_result(is_correct: bool, question: Dictionary):
+	pause = true
+	questions.show_result(is_correct, question, selected_button)
+	await questions.result_continued
+	input_state = InputState.WAITING
+	pause = false
 
 func stop():
 	pause = true
 	await get_tree().create_timer(0.1).timeout
 	pause = false
-
-
+	
 
 func _input(event):
 	if pause: return
@@ -213,28 +216,6 @@ func _input(event):
 				
 				show_correct_menu()
 		InputState.QUESTIONING:
-			if event.is_action_pressed(code[prog]):
-				prog += 1
-				if prog >= len(code) && Utils.get_player_name() == "Hero":
-					pause = true
-					
-					var test = Control.new()
-					test.set_script(load("res://Assets/Items/test.gd"))
-					test.size = Vector2(240, 160)
-					Utils.get_scene_manager().add_child(test)
-					var won = await test.begin_game()
-					if won:
-						selected_button = ans
-					else:
-						selected_button = ans - 1
-						
-					input_state = InputState.WAITING
-					Utils.get_scene_manager().get_children().back().queue_free()
-					pause = false
-					prog = 0
-			else:
-				prog = 0
-			
 			if event.is_action_pressed("ui_down"):
 				if selected_button < 2:
 					selected_button += 2
@@ -252,7 +233,11 @@ func _input(event):
 					selected_button -= 1
 					update_selected_option()
 			elif event.is_action_pressed("z"):
-				input_state = InputState.WAITING
+				var is_correct = (selected_button == ans)
+				input_state = InputState.QUESTION_RESULT
+				stop()
+				handle_question_result(is_correct, active_question)
 			elif event.is_action_pressed("q"):
 				input_state = InputState.EATING
-			
+		InputState.QUESTION_RESULT:
+			pass # The result screen owns its Continue input.

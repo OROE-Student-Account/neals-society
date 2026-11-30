@@ -1,0 +1,83 @@
+{
+  "Punctuation": [
+	{
+	  "Answer": ",",
+	  "Difficulty": "High",
+	  "Distractors": [
+		";",
+		"?",
+        "!"
+	  ],
+	  "Grade": 5.0,
+	  "ID": "G5-PUN-001",
+	  "Question": "Which punctuation belongs at the underscore? \"After the battle_ the team rested.\"",
+	  "Standard": "L.5.2b",
+	  "Topic": "Introductory phrases: commas",
+	  "Explanation": "After the battle is an introductory phrase. Put a comma after it, before the main statement."
+	}
+  ],
+  "Syntax": [
+	{
+	  "Answer": "has written",
+	  "Difficulty": "High",
+	  "Distractors": [
+		"have written",
+		"had write",
+        "will writing"
+	  ],
+	  "Grade": 5.0,
+	  "ID": "G5-SYN-001",
+	  "Question": "Choose the correct verb phrase: \"Papling ___ three pages so far.\"",
+	  "Standard": "L.5.1b",
+	  "Topic": "Present perfect tense",
+	  "Explanation": "Has written shows a completed action connected to now. Papling is singular, so use has."
+	},
+	{
+	  "Answer": "but",
+	  "Difficulty": "High",
+	  "Distractors": [
+		"because of",
+		"during",
+        "under"
+	  ],
+	  "Grade": 5.0,
+	  "ID": "G5-SYN-033",
+	  "Question": "Which conjunction best completes: \"We wanted to explore, ___ the gate was locked.\"",
+	  "Standard": "L.5.1a",
+	  "Topic": "Conjunctions and logical connections",
+	  "Explanation": "But joins contrasting ideas. They wanted to explore, yet the locked gate stopped them."
+	}
+  ],
+  "Vocabulary": [
+	{
+	  "Answer": "Dangerous",
+	  "Difficulty": "High",
+	  "Distractors": [
+		"Smooth",
+		"Crowded",
+        "Short"
+	  ],
+	  "Grade": 5.0,
+	  "ID": "G5-VOC-001",
+	  "Question": "The path was treacherous after the rain, so hikers moved slowly. What does \"treacherous\" mean?",
+	  "Standard": "L.5.4a",
+	  "Topic": "Context clues: precise meanings",
+	  "Explanation": "Treacherous means dangerous. The hikers moved slowly because the wet path was unsafe."
+	},
+	{
+	  "Answer": "Peaceful and calm",
+	  "Difficulty": "High",
+	  "Distractors": [
+		"Crowded and busy",
+		"Dark and dusty",
+        "Colorful and bright"
+	  ],
+	  "Grade": 5.0,
+	  "ID": "G5-VOC-008",
+	  "Question": "The library was tranquil, unlike the noisy market outside. What does \"tranquil\" mean?",
+	  "Standard": "L.5.4a",
+	  "Topic": "Context clues: relationships and contrasts",
+	  "Explanation": "Tranquil means peaceful and calm. The quiet library contrasts with the noisy market."
+	}
+  ]
+}
