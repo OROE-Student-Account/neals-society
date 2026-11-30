@@ -3,50 +3,15 @@
 	"Items": [
 		"Children's Book",
 		"Grammar Dex",
-		"Reading Glasses",
-		"Reading Glasses",
-		"Comma",
-		"Children's Book",
-		"Children's Book",
-		"Children's Book",
-		"Comma",
-		"Comma",
-		"Dash",
-		"Children's Book",
-		"Dash",
-		"Children's Book",
-		"Children's Book",
-		"Dash",
-		"Comma",
-		"Children's Book",
-		"Red Stamp"
+		"Reading Glasses"
 	],
-	"Money": 119.0,
+	"Money": 8.0,
 	"Name": "Neal",
 	"Party": [
 		{
-			"Health": 50,
+			"Health": 82.0,
 			"Item": "",
-			"Level": 13.347293330393,
-			"Moves": [
-				"Bite",
-				"Papercut",
-				"Howl",
-				"Dragon Dance"
-			],
-			"Name": "Lampert",
-			"Nickname": "",
-			"PP": [
-				11.0,
-				25.0,
-				10.0,
-				4.0
-			]
-		},
-		{
-			"Health": 39.0,
-			"Item": "",
-			"Level": 8.80663267088654,
+			"Level": 50.83,
 			"Moves": [
 				"Bite",
 				"Papercut",
@@ -56,30 +21,29 @@
 			"Name": "Moustapler",
 			"Nickname": "",
 			"PP": [
-				15.0,
-				25.0,
+				6.0,
+				23.0,
 				10.0,
 				5.0
 			]
 		},
 		{
-			"Health": 36.0,
+			"Health": 0.0,
 			"Item": "",
-			"Level": 7.5,
-			"Moves": [
-				"Bite",
-				"Papercut",
-				"Howl",
-				"Dragon Dance"
-			],
-			"Name": "Lampert",
+			"Level": 1.0,
+			"Moves": [],
+			"Name": "",
 			"Nickname": "",
-			"PP": [
-				15.0,
-				25.0,
-				10.0,
-				5.0
-			]
+			"PP": []
+		},
+		{
+			"Health": 0.0,
+			"Item": "",
+			"Level": 1.0,
+			"Moves": [],
+			"Name": "",
+			"Nickname": "",
+			"PP": []
 		},
 		{
 			"Health": 0.0,
