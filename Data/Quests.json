@@ -9,6 +9,7 @@
 		"Progress": "Incoming"
 	},
 	{
-		"Progress": "Incoming"
+		"GrawaiiIntroSeen": true,
+		"Progress": "Started"
 	}
 ]
