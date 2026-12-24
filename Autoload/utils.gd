@@ -11,10 +11,10 @@ var current_area := ""
 
 # Which questions each area asks: [grade, type]. "" means every type.
 const AREA_QUESTIONS = {
-	"Homegrown Town": [3, "Puncuation"],
+	"Homegrown Town": [3, "Punctuation"],
 	"Prologue Park": [3, "Punctuation"],
-	"Tech Town": [3, "Puncuation"],
-	"Concave": [4, "Puncuation"],
+	"Tech Town": [3, "Punctuation"],
+	"Concave": [4, "Punctuation"],
 	"Royal Grotto": [4, "Punctuation"],
 	"Lluvia City": [3, "Vocabulary"],
 	"Concrete Jungle": [3, "Vocabulary"],
