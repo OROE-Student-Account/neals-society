@@ -118,20 +118,11 @@ func purchase_selected_item() -> void:
 	Utils.set_money(current_money - price)
 	Utils.add_to_inventory(item_name)
 	
-	shop_items.remove_at(selected_item_index)
-	selected_item_index -= 1
-	if selected_item_index < 0:
-		selected_item_index = 0
-	
-	if shop_items.size() == 0:
-		pause = true
-		Utils.get_scene_manager().transition_exit_menu("Shop")
-	
 	$Money/Label.text = "$: " + str(Utils.get_money())
-	resume_shop_input()
+	set_description("You bought" + item_name + "!")
+	await get_tree().create_timer(1.0).timeout
 	update_item_info()
-	load_shop()
-	Utils.set_shop(shop_items)
+	resume_shop_input()
 	current_menu = Menu.MAIN
 
 

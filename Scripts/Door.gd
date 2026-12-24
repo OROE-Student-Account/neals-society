@@ -46,6 +46,12 @@ func door_closed():
 			var last_center = str(get_parent().name)[-1] # gets the number of this center
 			Utils.set_last_center(int(last_center))
 			Utils.get_scene_manager().transition_to_grammarite_center()
+		elif next_scene_path == "res://Scenes/mom_pop_inside.tscn":
+			Utils.set_shop_exit(global_position + Vector2(0, 16)) # saves tile below door for exit
+			Utils.get_scene_manager().transition_to_scene(next_scene_path, spawn_location, spawn_direction)
+		elif next_scene_path == "Shop Exit":
+			var way_out = Utils.get_shop_exit()
+			Utils.get_scene_manager().transition_to_scene(way_out["Scene"], Vector2(way_out["x"], way_out["y"]), Vector2.DOWN)	
 		else:
 			Utils.get_scene_manager().transition_to_scene(next_scene_path, spawn_location, spawn_direction)
 

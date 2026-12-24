@@ -81,8 +81,6 @@ func reset_scenes():
 	
 	save_json_file("res://Data/Scenes.json", scenes)
 	
-	var shops = load_json_file("res://GrammariteData/Shop.json")
-	save_json_file("res://Data/Shop.json", shops)
 
 
 func get_player():
@@ -297,15 +295,21 @@ func set_last_center(num: int):
 func get_last_center():
 	return load_json_file("res://GrammariteData/OtherStuff.json")["GCLocations"][load_json_file("res://Data/OtherStuff.json")["Last Grammarite Center"]]
 
+# Remembers which town a Mom & Pop shop was entered from, so its door leads back there.
+func set_shop_exit(spot: Vector2):
+	var stuff = load_json_file("res://Data/OtherStuff.json")
+	var town = get_scene_manager().get_node("CurrentScene").get_child(0).scene_file_path
+	stuff["Shop Exit"] = {"Town": current_area, "Scene": town, "x": spot.x, "y": spot.y}
+	save_json_file("res://Data/OtherStuff.json", stuff)
+	
+func get_shop_exit():
+	return load_json_file("res://Data/OtherStuff.json")["Shop Exit"]
+	
+# Each town's shop has its own list, and never sells out.
 func get_shop():
-	var shops = load_json_file("res://Data/Shop.json")
-	var last_center = load_json_file("res://Data/OtherStuff.json")["Last Grammarite Center"]
-	return shops[last_center]
-func set_shop(new_stock):
-	var shops = load_json_file("res://Data/Shop.json")
-	var last_center = load_json_file("res://Data/OtherStuff.json")["Last Grammarite Center"]
-	shops[last_center] = new_stock
-	save_json_file("res://Data/Shop.json", shops)
+	var shops = load_json_file("res://GrammariteData/Shop.json")
+	var town = load_json_file("res://Data/OtherStuff.json").get("Shop Exit", {}).get("Town", "")
+	return shops.get(town, shops["Homegrown Town"])
 
 
 func load_quests():

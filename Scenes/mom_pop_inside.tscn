@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://bvxpbxvw0rwsc"]
+
+[ext_resource type="Texture2D" uid="uid://bwideg4lvgcgu" path="res://Assets/Decoration/Universal/Mom and Pop inside.png" id="1_vjjhy"]
+[ext_resource type="Texture2D" uid="uid://bqwvffa5i6jdq" path="res://Assets/Decoration/Universal/Mom and Pop inside overlay.png" id="2_b4khx"]
+[ext_resource type="Texture2D" uid="uid://cxjcgl2cgepnd" path="res://Assets/Trainers/trainer1.png" id="3_hneud"]
+[ext_resource type="PackedScene" uid="uid://prw5jytjpf0n" path="res://Scenes/Machine.tscn" id="4_v7ky2"]
+[ext_resource type="PackedScene" uid="uid://i70qso44vgve" path="res://Scenes/Player.tscn" id="5_v7ky2"]
+[ext_resource type="PackedScene" uid="uid://fsubo0lgcrfo" path="res://Scenes/Door.tscn" id="6_xt40q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q52n4"]
+size = Vector2(176, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fjft"]
+size = Vector2(80, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hiw6w"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mkcw0"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oixbe"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8rx0"]
+size = Vector2(16, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ltykx"]
+size = Vector2(16, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k4n5p"]
+size = Vector2(208, 16)
+
+[node name="MomPopInside" type="Node2D" unique_id=765243325]
+
+[node name="Background" type="ColorRect" parent="." unique_id=103707423]
+offset_left = -208.0
+offset_top = -208.0
+offset_right = 392.0
+offset_bottom = 392.0
+color = Color(0, 0, 0, 1)
+
+[node name="Room" type="Sprite2D" parent="." unique_id=1156260422]
+texture_filter = 1
+texture = ExtResource("1_vjjhy")
+centered = false
+
+[node name="Overlay" type="Sprite2D" parent="." unique_id=442201462]
+z_index = 1
+texture_filter = 1
+texture = ExtResource("2_b4khx")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1385651925]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Back" type="CollisionShape2D" parent="Walls" unique_id=1022487184]
+position = Vector2(88, 16)
+shape = SubResource("RectangleShape2D_q52n4")
+
+[node name="Counter" type="CollisionShape2D" parent="Walls" unique_id=1558638523]
+position = Vector2(88, 40)
+shape = SubResource("RectangleShape2D_4fjft")
+
+[node name="Shelf" type="CollisionShape2D" parent="Walls" unique_id=229870115]
+position = Vector2(16, 64)
+shape = SubResource("RectangleShape2D_hiw6w")
+
+[node name="Crates" type="CollisionShape2D" parent="Walls" unique_id=1180193573]
+position = Vector2(160, 56)
+shape = SubResource("RectangleShape2D_mkcw0")
+
+[node name="Plant" type="CollisionShape2D" parent="Walls" unique_id=1339032822]
+position = Vector2(168, 88)
+shape = SubResource("RectangleShape2D_oixbe")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=226145178]
+position = Vector2(-8, 48)
+shape = SubResource("RectangleShape2D_m8rx0")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=433923980]
+position = Vector2(184, 48)
+shape = SubResource("RectangleShape2D_ltykx")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=497745023]
+position = Vector2(88, 104)
+shape = SubResource("RectangleShape2D_k4n5p")
+
+[node name="ShopKeeper" type="Sprite2D" parent="." unique_id=950507662]
+texture_filter = 1
+position = Vector2(80, 16)
+texture = ExtResource("3_hneud")
+centered = false
+hframes = 3
+vframes = 4
+frame = 1
+
+[node name="Shop" parent="." unique_id=310586437 instance=ExtResource("4_v7ky2")]
+position = Vector2(80, 32)
+texture = null
+
+[node name="DialogueRoot" parent="Shop" index="1" unique_id=1687524562]
+text = "Welcome to MomPopShop! Would you like to take a look?"
+display = "ShopKeeper"
+
+[node name="Player" parent="." unique_id=736689713 instance=ExtResource("5_v7ky2")]
+position = Vector2(80, 80)
+
+[node name="Door" parent="." unique_id=609909115 instance=ExtResource("6_xt40q")]
+position = Vector2(80, 80)
+next_scene_path = "Shop Exit"
+is_invisible = true
+
+[editable path="Shop"]

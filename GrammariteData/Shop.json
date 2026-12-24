@@ -1,5 +1,6 @@
-[
-	["Story Book", "Children's Book", "Comma", "Eraser"],
-	["Story Book", "Children's Book", "Period"],
-	["Story Book", "Children's Book", "Dash", "Apple"],
-]
+{
+	"Homegrown Town": ["Story Book", "Children's Book", "Crumpled Draft"],
+	"Tech Town": ["Story Book", "Children's Book", "Crumpled Draft", "Dash", "Apple"],
+	"Royal Grotto": ["Story Book", "Crumpled Draft", "First Rough Draft", "Period", "Apple"],
+	"Lluvia City": ["Story Book", "First Rough Draft", "Orange", "Colon", "Semicolon", "Exclamation Mark"]
+}

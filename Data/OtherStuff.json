@@ -1,4 +1,10 @@
 {
-	"Last Grammarite Center": 3,
-	"Rival Name": "Gerald"
+	"Last Grammarite Center": 3.0,
+	"Rival Name": "Gerald",
+	"Shop Exit": {
+		"Scene": "res://Scenes/TownLluvia.tscn",
+		"Town": "Lluvia City",
+		"x": 4848.0,
+		"y": -1152.0
+	}
 }

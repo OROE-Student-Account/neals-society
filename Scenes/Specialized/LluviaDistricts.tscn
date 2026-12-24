@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cgrewia5vdlgr" path="res://Assets/Decoration/Grawaii/Food stand.png" id="7"]
 [ext_resource type="Texture2D" uid="uid://vtvdiogxh7mq" path="res://Assets/Decoration/LluviaDistricts/Table for cafe.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://d2mxj6gpjewd3" path="res://Assets/Trainers/MaleGenericSpritesheet.png" id="10"]
-[ext_resource type="Texture2D" uid="uid://g3p8tm2yapqr" path="res://Assets/Decoration/LluviaCity/Mom and Pop shop.png" id="10_nm23r"]
+[ext_resource type="PackedScene" uid="uid://b0y3gj8cuqafa" path="res://Scenes/Specialized/mom_pop_shop.tscn" id="10_nm23r"]
 [ext_resource type="Texture2D" uid="uid://b4qubnqwg50t2" path="res://Assets/Decoration/LluviaDistricts/Umbrella.png" id="11"]
 [ext_resource type="Texture2D" uid="uid://bl7nccn6wfbfr" path="res://Assets/Decoration/LluviaCity/Lluvia signs.png" id="11_nm23r"]
 [ext_resource type="Texture2D" uid="uid://b81o76iv4woj6" path="res://Assets/Decoration/LluviaCity/Fountain.png" id="12"]
@@ -57,9 +57,6 @@ size = Vector2(88, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect7"]
 size = Vector2(88, 64)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u15v0"]
-size = Vector2(80, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect8"]
 size = Vector2(88, 64)
@@ -7018,22 +7015,8 @@ collision_mask = 0
 position = Vector2(0, -32)
 shape = SubResource("Rect7")
 
-[node name="MomPopShop" type="Node2D" parent="." unique_id=807472230]
-y_sort_enabled = true
+[node name="MomPopShop" parent="." unique_id=21625354 instance=ExtResource("10_nm23r")]
 position = Vector2(600, 32)
-
-[node name="Sprite" type="Sprite2D" parent="MomPopShop" unique_id=1104563319]
-texture_filter = 1
-position = Vector2(0, -40)
-texture = ExtResource("10_nm23r")
-
-[node name="Body" type="StaticBody2D" parent="MomPopShop" unique_id=1317761994]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Collision" type="CollisionShape2D" parent="MomPopShop/Body" unique_id=41757032]
-position = Vector2(0, -32)
-shape = SubResource("RectangleShape2D_u15v0")
 
 [node name="SouthTower" type="Node2D" parent="." unique_id=1486367561]
 y_sort_enabled = true
