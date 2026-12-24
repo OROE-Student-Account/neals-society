@@ -4,6 +4,17 @@ const PROMPT_RECT := Rect2(30, 18, 180, 46)
 const ANSWER_SIZE := Vector2(104, 22)
 const WRAP_FLAGS := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
 var pixel_font: FontFile
+var question_pages: Array[String] = []
+var question_page_index := 0
+
+# Long answers use a list instead of the four boxes.
+const LIST_BELOW_QUESTION := Rect2(2, 74, 236, 73)
+const LIST_FULL_SCREEN := Rect2(2, 4, 236, 143)
+const LIST_TEXT_WIDTH := 196.0
+const BOX_TEXT_WIDTH := 100.0
+var use_answer_list := false
+var list_needs_own_screen := false
+var list_open := false
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -17,8 +28,10 @@ func _ready() -> void:
 
 # Both battles and lessons use the same text interiors of the original artwork.
 func set_question_text(prompt: String, options: Array) -> void:
-	$Question.text = prompt
-	_fit($Question, PROMPT_RECT, 12)
+	_prepare_answer_list(options)
+	question_pages = _question_pages(prompt)
+	question_page_index = 0
+	_show_question_page()
 	var answer_font_size := 12
 	for i in 4:
 		var box = get_node("Options/NinePatchRect" + str(i + 1))
@@ -40,7 +53,7 @@ func _fit(label: Label, bounds: Rect2, largest: int) -> void:
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.clip_text = true
 	var font_size := largest
-	while font_size > 6:
+	while font_size > 12:
 		var measured := pixel_font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, bounds.size.x, font_size, -1, WRAP_FLAGS)
 		if measured.x <= bounds.size.x and measured.y <= bounds.size.y:
 			break
@@ -62,7 +75,7 @@ func show_result(correct: bool, question: Dictionary, selected: int) -> void:
 	if result_panel == null:
 		_build_result_panel()
 	previous_visibility.clear()
-	for path in ["Question", "Options", "TextureRect", "Vitamins"]:
+	for path in ["Question", "Options", "TextureRect", "Vitamins", "AnswerList", "BackHint"]:
 		var node = get_node(path)
 		previous_visibility[path] = node.visible
 		node.hide()
@@ -150,7 +163,14 @@ func _result_label(node_name: String, font_size: int) -> Label:
 	return label
 
 func _input(event: InputEvent) -> void:
-	if not result_active:return
+	if not result_active:
+		if event.is_action_pressed("z") and question_page_index + 1 < question_pages.size():
+			get_viewport().set_input_as_handled()
+			question_page_index += 1
+			_show_question_page()
+		else:
+			_answer_list_input(event)
+		return
 	if event.is_action_pressed("z"):
 		get_viewport().set_input_as_handled()
 		if event.is_echo() or Time.get_ticks_msec() < continue_after:return
@@ -160,3 +180,91 @@ func _input(event: InputEvent) -> void:
 		else:
 			result_active = false
 			result_continued.emit()
+			
+func _question_pages(text: String) -> Array[String]:
+	var pages: Array[String] = []
+	var page := ""
+	for word in text.split(" ", false):
+		var candidate := page + (" " if not page.is_empty() else "") + word
+		var measured := pixel_font.get_multiline_string_size(candidate, HORIZONTAL_ALIGNMENT_CENTER, 180, 12, -1, WRAP_FLAGS)
+		if measured.y > 46:
+			pages.append(page) # add "page", which ends, to finished pages. Then, the new page on screen starts at the next word.
+			page = word
+		else:
+			page = candidate
+	if not page.is_empty():
+		pages.append(page)
+	return pages
+func _show_question_page() -> void:
+	$Question.text = question_pages[question_page_index]
+	_fit($Question, PROMPT_RECT, 12)
+	var on_last_page := question_page_index == question_pages.size() - 1
+	$Options.visible = on_last_page
+	$TextureRect.visible = on_last_page
+	if not on_last_page:
+		$PageHint.visible = true
+	else:
+		$PageHint.visible = false
+	_refresh_answer_list(on_last_page)
+
+# --- LONG ANSWERS ---
+# Decide between the four boxes, a list under the question, or a list on its own screen.
+func _prepare_answer_list(options: Array) -> void:
+	use_answer_list = false
+	list_open = false
+	var total_lines := 0
+	for i in 4:
+		var row: Label = $AnswerList/Rows.get_child(i)
+		row.visible = i < options.size()
+		row.text = str(options[i]) if row.visible else ""
+		if row.visible:
+			total_lines += _line_count(row.text, LIST_TEXT_WIDTH)
+			if _line_count(row.text, BOX_TEXT_WIDTH) > 1:
+				use_answer_list = true
+	list_needs_own_screen = use_answer_list and total_lines > 4
+	$AnswerList/Rows.add_theme_constant_override("separation", 5 if list_needs_own_screen else 1)
+	highlight_answer(0)
+
+func _line_count(text: String, width: float) -> int:
+	var height := pixel_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, width, 12, -1, WRAP_FLAGS).y
+	return roundi(height / pixel_font.get_height(12))
+
+func _refresh_answer_list(on_last_page: bool) -> void:
+	var showing_list := use_answer_list and on_last_page and (list_open or not list_needs_own_screen)
+	# With the answers hidden, the empty panel covers the painted boxes behind the hint.
+	$AnswerList.visible = showing_list or not on_last_page or use_answer_list
+	$AnswerList/Rows.visible = showing_list
+	if not showing_list:
+		$AnswerList.position = LIST_BELOW_QUESTION.position
+		$AnswerList.size = LIST_BELOW_QUESTION.size
+	elif list_needs_own_screen:
+		$AnswerList.position = LIST_FULL_SCREEN.position
+		$AnswerList.size = LIST_FULL_SCREEN.size
+	$BackHint.visible = showing_list and list_needs_own_screen
+	$Question.visible = not $BackHint.visible
+	$PageHint.text = "Z: Next page"
+	if not use_answer_list: return
+	$Options.hide()
+	$TextureRect.hide()
+	if on_last_page and not showing_list:
+		$PageHint.text = "Z: See answers"
+		$PageHint.show()
+
+func _answer_list_input(event: InputEvent) -> void:
+	if not list_needs_own_screen: return
+	if event.is_action_pressed("z") and not list_open:
+		list_open = true
+	elif event.is_action_pressed("x") and list_open:
+		list_open = false
+	else:
+		return
+	get_viewport().set_input_as_handled()
+	_show_question_page()
+
+# BattleUI and the lessons call these two.
+func uses_answer_list() -> bool:
+	return use_answer_list
+
+func highlight_answer(index: int) -> void:
+	for i in 4:
+		$AnswerList/Rows.get_child(i).get_node("Highlight").visible = i == index

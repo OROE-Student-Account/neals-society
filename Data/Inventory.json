@@ -9,7 +9,7 @@
 	"Name": "Neal",
 	"Party": [
 		{
-			"Health": 82.0,
+			"Health": 82,
 			"Item": "",
 			"Level": 50.83,
 			"Moves": [
@@ -21,7 +21,7 @@
 			"Name": "Moustapler",
 			"Nickname": "",
 			"PP": [
-				6.0,
+				5.0,
 				23.0,
 				10.0,
 				5.0

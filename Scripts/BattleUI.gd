@@ -76,6 +76,9 @@ func update_arrow_pos():
 	$MoveList/Arrow.position.y = SELECT_ARROW_Y + (selected_button % NUM_MOVES) * DISTANCE_BETWEEN_MOVES
 # for questions
 func update_selected_option():
+	if questions.uses_answer_list():
+		questions.highlight_answer(selected_button)
+		return
 	questions.get_node("TextureRect").position = QUESTION_ARROW_POS[selected_button]
 # for actions
 func set_active_option():
@@ -216,6 +219,11 @@ func _input(event):
 				
 				show_correct_menu()
 		InputState.QUESTIONING:
+			if questions.uses_answer_list() and (event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up")):
+				var step = 1 if event.is_action_pressed("ui_down") else 3
+				selected_button = (selected_button + step) % 4
+				update_selected_option()
+				return
 			if event.is_action_pressed("ui_down"):
 				if selected_button < 2:
 					selected_button += 2

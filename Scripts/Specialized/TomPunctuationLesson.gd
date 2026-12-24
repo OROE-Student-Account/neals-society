@@ -185,6 +185,9 @@ func _input(event: InputEvent) -> void:
 		_update_selection()
 
 func _update_selection() -> void:
+	if question_ui.uses_answer_list():
+		question_ui.highlight_answer(selected)
+		return
 	# The visible boxes are baked into Battle Ui1.png. Align to that artwork,
 	# rather than the separate label rectangles used for answer text.
 	var outline_positions := [Vector2(4, 80), Vector2(120, 80), Vector2(4, 114), Vector2(120, 114)]
