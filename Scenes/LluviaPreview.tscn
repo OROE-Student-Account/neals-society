@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://csfehwf2rtw"]
+
+[ext_resource type="PackedScene" uid="uid://dcrhfjxf127us" path="res://Scenes/SceneManager.tscn" id="manager"]
+[ext_resource type="Script" uid="uid://cpgp42fb0i10k" path="res://Scripts/Specialized/LluviaPreview.gd" id="preview"]
+
+[node name="SceneManager" unique_id=631925068 instance=ExtResource("manager")]
+script = ExtResource("preview")

@@ -10,5 +10,24 @@
 	},
 	{
 		"Progress": "Incoming"
+	},
+	{
+		"Progress": "Incoming"
+	},
+	{
+		"CurrentObjective": "The grandfather left the square for the shops. Ask the umbrella shopper east of Mom & Pop.",
+		"Progress": "Started",
+		"SquareClue": true
+	},
+	{
+		"Progress": "Incoming"
+	},
+	{
+		"Progress": "Incoming"
+	},
+	{
+		"CurrentObjective": "Deliver parcels to the retailer (Mom & Pop shopkeeper), artisan (crafter), and Rain Medic west of the fountain.",
+		"Delivered": [],
+		"Progress": "Started"
 	}
 ]

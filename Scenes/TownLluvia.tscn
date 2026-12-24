@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Town.scn" id="base"]
+[ext_resource type="PackedScene" path="res://Scenes/Specialized/LluviaDistricts.tscn" id="districts"]
+
+[node name="Town" instance=ExtResource("base")]
+
+[node name="LluviaDistricts" parent="Sorted Stuff/Lluvia City" instance=ExtResource("districts")]
+
+[node name="rain" parent="Sorted Stuff/Lluvia City"]
+color = Color(0.52, 0.70, 0.84, 0.35)
+
+[node name="Lluvia City" parent="hitboxes"]
+name_of_area = "Lluvia City"

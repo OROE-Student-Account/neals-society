@@ -1,5 +1,8 @@
 extends Node2D
 
+# Successful craft notification for quests; emitted only after ingredients are spent.
+signal crafted(result_name: String)
+
 enum Page { MAIN, SWITCH }
 var page = Page.MAIN
 
@@ -181,6 +184,7 @@ func craft():
 				$Control/Label2.text = "None"
 				$Control/Label3.text = "None"
 				update_buttons()
+				crafted.emit(str(thing["Name"]))
 			else:
 				$Animation/AnimationPlayer.play("Fail")
 				shard1 = ""

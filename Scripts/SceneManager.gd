@@ -133,6 +133,9 @@ func finished_fading():
 				menu.screen_loaded = menu.ScreenLoaded.NOTHING
 			while scene.get_child_count() > 0:
 				scene.get_child(0).free()
+			# Older doors and saves still reference the base town. Keep Lluvia dressing on return.
+			if next_scene == "res://Scenes/Town.scn":
+				next_scene = "res://Scenes/TownLluvia.tscn"
 			var child = load(next_scene).instantiate()
 			
 			if transition_type == "Grammarite Center" or (transition_type == "Load Save" and next_scene == "res://Scenes/GrammariteCenterInside.tscn"):

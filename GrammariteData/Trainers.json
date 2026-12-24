@@ -24,4 +24,5 @@
 	"Grawaii Archive Scout": { "Party": [ "Impaper" ], "Levels": [ 1 ], "XP": 6, "Money": 8 },
 
 	"Grawaii Grammaster": { "Party": [ "Scrawlking", "Lexmen" ], "Levels": [ 22, 24 ], "XP": 250, "Money": 45, "Moves": [ ["Syntax Slit", "Period Punch", "Lab Report", "Papercut"], ["Intellectual Impass", "Heavy Research", "Shakespearean Stymie", "Papercut"] ] },
+"Lluvia Rally Grunts": {"Party": ["Ventomer", "Impaper"], "Levels": [16, 17], "XP": 45, "Money": 25}
 }
