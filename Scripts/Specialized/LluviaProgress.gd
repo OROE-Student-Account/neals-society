@@ -30,5 +30,8 @@ static func complete(name: String, objective: String, money: int = 0) -> bool:
  return true
 static func rally_won() -> bool:
  return read(RALLY).get("Won", false)
+## When the water route to Grawai'i opens. Change this to a surfboard check once Podunkville is built.
+static func sea_route_open() -> bool:
+ return rescued()
 static func rescued() -> bool:
  return read(GRANDPA).get("Rescued", false)

@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://ktnoq2qj5jf" path="res://Assets/Decoration/Universal/Bench.png" id="1"]
 [ext_resource type="Theme" uid="uid://ba51wo4d026l" path="res://Assets/UI/Plain/Fonts.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://fm7ow43qoos4" path="res://Assets/Decoration/LluviaCity/Bus stop.png" id="2_tjk72"]
 [ext_resource type="Texture2D" uid="uid://cxjcgl2cgepnd" path="res://Assets/Trainers/trainer1.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://do432wuwyoag3" path="res://Assets/Decoration/LluviaDistricts/Skyscraper 2.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bos8vpkdqnxdb" path="res://Assets/Decoration/LluviaCity/Parked bus.png" id="4_u15v0"]
 [ext_resource type="Texture2D" uid="uid://b7gy2m1rc47w5" path="res://Assets/Decoration/LluviaDistricts/skyscraper 3.png" id="5"]
 [ext_resource type="Texture2D" uid="uid://cw4lhdlnrwiqj" path="res://Assets/Decoration/LluviaDistricts/Skyscraper diff shape.png" id="6"]
 [ext_resource type="Texture2D" uid="uid://cgrewia5vdlgr" path="res://Assets/Decoration/Grawaii/Food stand.png" id="7"]
@@ -7029,22 +7031,27 @@ y_sort_enabled = true
 position = Vector2(240, -400)
 
 [node name="Back" type="Polygon2D" parent="BusShelter" unique_id=1577858531]
+visible = false
 color = Color(0.15, 0.35, 0.4, 1)
 polygon = PackedVector2Array(-42, -52, 42, -52, 42, -8, -42, -8)
 
 [node name="Glass" type="Polygon2D" parent="BusShelter" unique_id=2031554314]
+visible = false
 color = Color(0.35, 0.6, 0.64, 0.7)
 polygon = PackedVector2Array(-38, -48, 38, -48, 38, -16, -38, -16)
 
 [node name="Roof" type="Polygon2D" parent="BusShelter" unique_id=335296854]
+visible = false
 color = Color(0.64, 0.75, 0.75, 1)
 polygon = PackedVector2Array(-48, -58, 48, -58, 48, -50, -48, -50)
 
 [node name="LeftLeg" type="Polygon2D" parent="BusShelter" unique_id=1368629463]
+visible = false
 color = Color(0.5, 0.61, 0.63, 1)
 polygon = PackedVector2Array(-42, -12, -38, -12, -38, 0, -42, 0)
 
 [node name="RightLeg" type="Polygon2D" parent="BusShelter" unique_id=1756134357]
+visible = false
 color = Color(0.5, 0.61, 0.63, 1)
 polygon = PackedVector2Array(38, -12, 42, -12, 42, 0, 38, 0)
 
@@ -7056,7 +7063,13 @@ collision_mask = 0
 position = Vector2(0, -8)
 shape = SubResource("Rect0")
 
+[node name="Sprite2D" type="Sprite2D" parent="BusShelter" unique_id=1697020123]
+texture_filter = 1
+position = Vector2(0, -31)
+texture = ExtResource("2_tjk72")
+
 [node name="ShelterBench" type="Node2D" parent="." unique_id=133152152]
+visible = false
 y_sort_enabled = true
 position = Vector2(240, -400)
 
@@ -7078,50 +7091,62 @@ y_sort_enabled = true
 position = Vector2(384, -352)
 
 [node name="BusOutline" type="Polygon2D" parent="ParkedBus" unique_id=1149485068]
+visible = false
 color = Color(0.1, 0.14, 0.19, 1)
 polygon = PackedVector2Array(-48, -42, 48, -42, 48, -8, -48, -8)
 
 [node name="BusBody" type="Polygon2D" parent="ParkedBus" unique_id=668420381]
+visible = false
 color = Color(0.92, 0.64, 0.12, 1)
 polygon = PackedVector2Array(-46, -40, 46, -40, 46, -10, -46, -10)
 
 [node name="BusStripe" type="Polygon2D" parent="ParkedBus" unique_id=1487538200]
+visible = false
 color = Color(0.48, 0.3, 0.1, 1)
 polygon = PackedVector2Array(-46, -18, 46, -18, 46, -14, -46, -14)
 
 [node name="Window0" type="Polygon2D" parent="ParkedBus" unique_id=978287022]
+visible = false
 color = Color(0.55, 0.79, 0.87, 1)
 polygon = PackedVector2Array(-40, -36, -28, -36, -28, -24, -40, -24)
 
 [node name="Window1" type="Polygon2D" parent="ParkedBus" unique_id=1263216935]
+visible = false
 color = Color(0.55, 0.79, 0.87, 1)
 polygon = PackedVector2Array(-24, -36, -12, -36, -12, -24, -24, -24)
 
 [node name="Window2" type="Polygon2D" parent="ParkedBus" unique_id=895507784]
+visible = false
 color = Color(0.55, 0.79, 0.87, 1)
 polygon = PackedVector2Array(-8, -36, 4, -36, 4, -24, -8, -24)
 
 [node name="Window3" type="Polygon2D" parent="ParkedBus" unique_id=555379584]
+visible = false
 color = Color(0.55, 0.79, 0.87, 1)
 polygon = PackedVector2Array(8, -36, 20, -36, 20, -24, 8, -24)
 
 [node name="Window4" type="Polygon2D" parent="ParkedBus" unique_id=4472140]
+visible = false
 color = Color(0.55, 0.79, 0.87, 1)
 polygon = PackedVector2Array(24, -36, 36, -36, 36, -24, 24, -24)
 
 [node name="Wheel-28" type="Polygon2D" parent="ParkedBus" unique_id=154417591]
+visible = false
 color = Color(0.08, 0.1, 0.13, 1)
 polygon = PackedVector2Array(-35, -13, -21, -13, -21, 0, -35, 0)
 
 [node name="Hub-28" type="Polygon2D" parent="ParkedBus" unique_id=129435276]
+visible = false
 color = Color(0.47, 0.54, 0.57, 1)
 polygon = PackedVector2Array(-31, -10, -25, -10, -25, -4, -31, -4)
 
 [node name="Wheel28" type="Polygon2D" parent="ParkedBus" unique_id=1946848946]
+visible = false
 color = Color(0.08, 0.1, 0.13, 1)
 polygon = PackedVector2Array(21, -13, 35, -13, 35, 0, 21, 0)
 
 [node name="Hub28" type="Polygon2D" parent="ParkedBus" unique_id=1754884480]
+visible = false
 color = Color(0.47, 0.54, 0.57, 1)
 polygon = PackedVector2Array(25, -10, 31, -10, 31, -4, 25, -4)
 
@@ -7130,11 +7155,14 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="Collision" type="CollisionShape2D" parent="ParkedBus/Body" unique_id=286562504]
-position = Vector2(0, -16)
+position = Vector2(4, -16)
 shape = SubResource("Rect2")
 
+[node name="Sprite2D" type="Sprite2D" parent="ParkedBus" unique_id=267944651]
+position = Vector2(4, -31)
+texture = ExtResource("4_u15v0")
+
 [node name="BusTimetable" type="Node2D" parent="." unique_id=324858648]
-y_sort_enabled = true
 position = Vector2(288, -256)
 
 [node name="Post" type="Polygon2D" parent="BusTimetable" unique_id=2130920513]
@@ -7350,8 +7378,7 @@ position = Vector2(0, -8)
 shape = SubResource("Rect13")
 
 [node name="ShopSign" type="Node2D" parent="." unique_id=38767211]
-y_sort_enabled = true
-position = Vector2(480, 64)
+position = Vector2(560, 64)
 
 [node name="Post" type="Polygon2D" parent="ShopSign" unique_id=1382259010]
 color = Color(0.37, 0.31, 0.23, 1)
@@ -7592,7 +7619,6 @@ position = Vector2(0, -8)
 metadata/actor_id = "fan"
 
 [node name="CityBoard" type="Node2D" parent="." unique_id=43651810]
-y_sort_enabled = true
 position = Vector2(992, 16)
 
 [node name="Post" type="Polygon2D" parent="CityBoard" unique_id=1789307951]
@@ -7747,8 +7773,8 @@ texture_filter = 1
 position = Vector2(0, -12)
 texture = ExtResource("10")
 hframes = 3
-vframes = 4
-frame = 7
+vframes = 3
+frame = 4
 
 [node name="Body" type="StaticBody2D" parent="Spectator0" unique_id=358683065]
 collision_layer = 2
@@ -7776,8 +7802,8 @@ texture_filter = 1
 position = Vector2(0, -12)
 texture = ExtResource("3")
 hframes = 3
-vframes = 4
-frame = 7
+vframes = 3
+frame = 4
 
 [node name="Body" type="StaticBody2D" parent="Spectator1" unique_id=132641496]
 collision_layer = 2
@@ -7800,8 +7826,8 @@ texture_filter = 1
 position = Vector2(0, -12)
 texture = ExtResource("10")
 hframes = 3
-vframes = 4
-frame = 7
+vframes = 3
+frame = 4
 
 [node name="Body" type="StaticBody2D" parent="Spectator2" unique_id=1322911408]
 collision_layer = 2
@@ -7829,8 +7855,8 @@ texture_filter = 1
 position = Vector2(0, -12)
 texture = ExtResource("3")
 hframes = 3
-vframes = 4
-frame = 7
+vframes = 3
+frame = 4
 
 [node name="Body" type="StaticBody2D" parent="Spectator3" unique_id=1473292039]
 collision_layer = 2
@@ -7845,7 +7871,6 @@ position = Vector2(0, -8)
 metadata/actor_id = "spectator"
 
 [node name="RallyNotice" type="Node2D" parent="." unique_id=823330235]
-y_sort_enabled = true
 position = Vector2(992, -144)
 
 [node name="Post" type="Polygon2D" parent="RallyNotice" unique_id=713366469]
@@ -8000,7 +8025,6 @@ position = Vector2(0, -8)
 metadata/actor_id = "harvester"
 
 [node name="WorkshopSign" type="Node2D" parent="." unique_id=2063247408]
-y_sort_enabled = true
 position = Vector2(1344, 176)
 
 [node name="Post" type="Polygon2D" parent="WorkshopSign" unique_id=1503372047]
@@ -8176,7 +8200,6 @@ position = Vector2(9, -30)
 texture = ExtResource("11")
 
 [node name="SpellingBoard" type="Node2D" parent="." unique_id=1687400871]
-y_sort_enabled = true
 position = Vector2(1136, 368)
 
 [node name="Post" type="Polygon2D" parent="SpellingBoard" unique_id=420570484]
@@ -8287,7 +8310,6 @@ position = Vector2(0, -24)
 texture = ExtResource("26")
 
 [node name="JungleDirections" type="Node2D" parent="." unique_id=1984124006]
-y_sort_enabled = true
 position = Vector2(1888, -576)
 
 [node name="Post" type="Polygon2D" parent="JungleDirections" unique_id=1760601887]
@@ -9107,7 +9129,6 @@ position = Vector2(0, -8)
 texture = ExtResource("30")
 
 [node name="EntrySign" type="Node2D" parent="." unique_id=1115556600]
-y_sort_enabled = true
 position = Vector2(0, 400)
 
 [node name="Post" type="Polygon2D" parent="EntrySign" unique_id=273798728]

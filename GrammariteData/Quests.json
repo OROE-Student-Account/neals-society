@@ -21,6 +21,6 @@
 {"Name": "A Voice Above the Rain", "Description": "Find the purple flags at the Lluvia water tower, hear the rammarG speech, and challenge the rally grunts. Clear the gathering to open the northern Concrete Jungle route."},
 {"Name": "Where's Grandaddy Grammar?", "Description": "Follow clues from the fountain square to the shops and the northern jungle entrance. Find Kom Ma-King's grandfather on the southern Concrete Jungle trail and escort him home for a bus pass."},
 {"Name": "Words Around Town", "Description": "Visit Team Spelling in Lluvia’s southern market. Answer three short spelling and vocabulary questions with explanations.", "Reward": {"Type": "Money", "Amt": 30}},
-{"Name": "Your First Creation", "Description": "The crafter at the east-bank Shard Lab supplies Grammar and Ink shards. Use them to craft a Comma. Harvesting a partner is optional and not required for this lesson."},
+{"Name": "Your First Creation", "Description": "The crafter at the east-bank Shard Lab supplies Grammar and Supply shards. Use them to craft a Comma. Harvesting a partner is optional and not required for this lesson."},
 {"Name": "Rain Check", "Description": "Help the market courier deliver to the retailer, artisan, and medic. Use vocabulary clues to find all three recipients.", "Reward": {"Type": "Money", "Amt": 25}}
 ]

@@ -3,6 +3,9 @@ extends Node2D
 const P = preload("res://Scripts/Specialized/LluviaProgress.gd")
 const WRAP = preload("res://Scripts/Specialized/GrawaiiEvidence.gd")
 const DIALOGUE = preload("res://Scripts/DialogueNode.gd")
+const SEA_BLOCK = preload("res://Scenes/Specialized/SeaRouteBlock.tscn")
+## Narrowest part of the canal mouth east of the long bridge (world position).
+const SEA_BLOCK_POSITION := Vector2(6424,-1424)
 const RALLY_TRAINER := "Lluvia Rally Grunts"
 const SPELLING_QUESTIONS := [
 	{"Question": "The rain is persistent: it has continued all day. What does 'persistent' mean?", "Options": ["Continuing", "Very brief"], "Answer": 0, "Explanation": "Persistent means continuing for a long time. 'All day' is the context clue."},
@@ -18,8 +21,12 @@ var craft_pending := false
 var refresh_timer := 0.0
 var interactions: Array[Node] = []
 var escorting := false
+var sea_block: StaticBody2D
 
 func _ready() -> void:
+	sea_block = SEA_BLOCK.instantiate()
+	sea_block.position = to_local(SEA_BLOCK_POSITION)
+	add_child(sea_block)
 	interactions.assign(find_children("Interaction", "Marker2D", true, false))
 	call_deferred("_connect_manager")
 
@@ -87,6 +94,13 @@ func refresh_world() -> void:
 			blocker.visible = not pair[1]
 			blocker.collision_layer = 0 if pair[1] else 2
 
+	# Stay open for a player already past it, so older saves can walk back.
+	var player = Utils.get_player()
+	var past_block: bool = player != null and player.global_position.x >= SEA_BLOCK_POSITION.x - 8
+	var sea_open: bool = P.sea_route_open() or past_block
+	sea_block.visible = not sea_open
+	sea_block.collision_layer = 0 if sea_open else 2
+
 func talk_to(actor: String) -> void:
 	if busy: return
 	busy = true
@@ -114,7 +128,7 @@ func talk_to(actor: String) -> void:
 			await _say("You don't need to harvest a partner for our introductory lesson. The crafter provides sample shards for that.", "Harvester")
 			if await _ask("Open the harvester? Read the selected partner carefully before confirming.",["Open harvester","Not now"],"Harvester") == 0:
 				_open_menu("Harvester"); release = false
-		"craft_success": await _say("You made a Comma! Grammar and Ink shards work together in this recipe. Your first creation is recorded in the quest journal.","Crafter")
+		"craft_success": await _say("You made a Comma! Grammar and Supply shards work together in this recipe. Your first creation is recorded in the quest journal.","Crafter")
 		"shop":
 			await _say("Welcome to the Mom & Pop Shop! Books, supplies, and things to keep your adventure going.", "Shopkeeper")
 			if await _ask("Would you like to browse?",["Browse","Later"],"Shopkeeper") == 0:
@@ -129,6 +143,7 @@ func talk_to(actor: String) -> void:
 		"jungle":
 			await _say("CONCRETE JUNGLE: Follow the northern green passage. The grandfather was last seen near a mossy bench along the southern trail. Stay on the path if you want to avoid wild encounters.","<none>")
 			if not P.rally_won(): await _say("The route crew is holding the passage during the rally. Resolve the gathering at the water tower first.","Route Crew")
+		"sea_route": await _say("The water route is closed while the streets are flooding. Kom Ma-King's grandfather is still missing, too. We'll reopen it once he's home safe.","Route Crew")
 		"fan": await _say("The Lluvia Bisons are going all the way this year! I brought an umbrella for the game. Then I remembered it was indoors.","Bisons Fan")
 		"spectator": await _say("They say grammar slows everyone down. But yesterday a missing word sent my delivery to the wrong shop. Maybe clear directions would help?", "City Resident")
 		_:
@@ -230,23 +245,32 @@ func _travel(destination: Vector2) -> void:
 func _crafter() -> bool:
 	var state := P.read(P.CRAFT)
 	if state.get("Progress","") == "Completed":
-		await _say("Grammar + Ink makes a Comma. Check different combinations in the crafter. The sample lesson reward is already yours.","Crafter")
+		await _say("Grammar + Supply makes a Comma. Check different combinations in the crafter. The sample lesson reward is already yours.","Crafter")
 	elif not state.get("SamplesGiven",false):
-		await _say("Welcome to the Shard Lab. I'll provide a Grammar Shard and an Ink Shard. Together they make a Comma. No partner needs to be harvested for this lesson.","Crafter")
+		await _say("Welcome to the Shard Lab. I'll provide a Grammar Shard and a Supply Shard. Together they make a Comma. No partner needs to be harvested for this lesson.","Crafter")
 		if await _ask("Try the sample crafting lesson?",["Try it","Later"],"Crafter") != 0:return true
-		Utils.add_to_inventory("Grammar Shard");Utils.add_to_inventory("Ink Shard")
-		P.write(P.CRAFT,{"Progress":"Started","SamplesGiven":true,"CurrentObjective":"Open the crafter. Select Grammar and Ink shards, then craft a Comma. Samples were supplied free."})
-		await _say("Samples received. Choose Grammar and Ink in the crafting screen. If you stop, come back to resume; the samples remain in your inventory.","Crafter")
+		Utils.add_to_inventory("Grammar Shard");Utils.add_to_inventory("Supply Shard")
+		P.write(P.CRAFT,{"Progress":"Started","SamplesGiven":true,"CurrentObjective":"Open the crafter. Select Grammar and Supply shards, then craft a Comma. Samples were supplied free."})
+		await _say("Samples received. Choose Grammar and Supply in the crafting screen. If you stop, come back to resume; the samples remain in your inventory.","Crafter")
 	else:
-		await _say("Use Grammar and Ink shards to make a Comma. Your lesson will finish when you craft it. You can open your inventory or quest journal before continuing.","Crafter")
+		await _replace_samples()
+		await _say("Use Grammar and Supply shards to make a Comma. Your lesson will finish when you craft it. You can open your inventory or quest journal before continuing.","Crafter")
 	if await _ask("Open the crafter now?",["Open crafter","Later"],"Crafter") == 0:
 		_open_menu("Crafter");return false
 	return true
+## Hands back any lesson shard the player no longer has, so the quest can always be finished.
+func _replace_samples() -> void:
+	var replaced := false
+	for shard in ["Grammar Shard","Supply Shard"]:
+		if shard not in Utils.get_items():
+			Utils.add_to_inventory(shard)
+			replaced = true
+	if replaced: await _say("Missing a sample shard? No problem. Here's a replacement.","Crafter")
 func _on_menu_child(child: Node) -> void:
 	if child.has_signal("crafted"): child.connect("crafted",_on_crafted)
 func _on_crafted(result_name: String) -> void:
 	if result_name != "Comma" or not P.read(P.CRAFT).get("SamplesGiven",false):return
-	if P.complete(P.CRAFT,"Crafted a Comma from Grammar and Ink shards. Sample lesson complete."):
+	if P.complete(P.CRAFT,"Crafted a Comma from Grammar and Supply shards. Sample lesson complete."):
 		craft_pending=true
 
 func _spelling() -> void:

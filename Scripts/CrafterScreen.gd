@@ -16,6 +16,7 @@ var selected_option = 0
 
 var shard1 = ""
 var shard2 = ""
+var crafting := false
 
 
 const TYPES = [
@@ -174,8 +175,10 @@ func craft():
 				
 			if craftable:
 				# craft animation
+				crafting = true
 				$Animation/AnimationPlayer.play("Craft")
 				await get_tree().create_timer(5.0).timeout
+				crafting = false
 				
 				Utils.remove_from_inventory(shard1+" Shard")
 				shard1 = ""
@@ -194,6 +197,8 @@ func craft():
 				update_buttons()
 
 func _input(event):
+	if crafting:
+		return
 	match page:
 		Page.MAIN:
 			if event.is_action_pressed("ui_up"):
