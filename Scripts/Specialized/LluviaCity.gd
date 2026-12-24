@@ -145,6 +145,11 @@ func talk_to(actor: String) -> void:
 			if not P.rally_won(): await _say("The route crew is holding the passage during the rally. Resolve the gathering at the water tower first.","Route Crew")
 		"sea_route": await _say("The water route is closed while the streets are flooding. Kom Ma-King's grandfather is still missing, too. We'll reopen it once he's home safe.","Route Crew")
 		"fan": await _say("The Lluvia Bisons are going all the way this year! I brought an umbrella for the game. Then I remembered it was indoors.","Bisons Fan")
+		"shop_sign": await _say("MOM & POP SHOP: Books, supplies, and snacks. Speak to the shopkeeper to browse.","<none>")
+		"entry_sign": await _say("WELCOME TO LLUVIA CITY. Expect rain. Bring an umbrella.","<none>")
+		"bus_sign": await _say("HEIGHTS BUS: Show your bus pass to the driver to ride.","<none>")
+		"tower_sign": await _say("LLUVIA WATER TOWER: Clean water for the whole city.","<none>")
+		"spelling_sign": await _say("TEAM SPELLING: Think you can spell? Talk to the host to find out!","<none>")
 		"spectator": await _say("They say grammar slows everyone down. But yesterday a missing word sent my delivery to the wrong shop. Maybe clear directions would help?", "City Resident")
 		_:
 			await _say("I came for the shops. I stayed because I forgot which direction the bus stop was. Northwest. I've written it down now.","Lluvia Resident")

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://hxw1e5bpprfm"]
 
 [ext_resource type="Texture2D" uid="uid://ktnoq2qj5jf" path="res://Assets/Decoration/Universal/Bench.png" id="1"]
-[ext_resource type="Theme" uid="uid://ba51wo4d026l" path="res://Assets/UI/Plain/Fonts.tres" id="2"]
 [ext_resource type="Texture2D" uid="uid://fm7ow43qoos4" path="res://Assets/Decoration/LluviaCity/Bus stop.png" id="2_tjk72"]
 [ext_resource type="Texture2D" uid="uid://cxjcgl2cgepnd" path="res://Assets/Trainers/trainer1.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://do432wuwyoag3" path="res://Assets/Decoration/LluviaDistricts/Skyscraper 2.png" id="4"]
@@ -11,7 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://cgrewia5vdlgr" path="res://Assets/Decoration/Grawaii/Food stand.png" id="7"]
 [ext_resource type="Texture2D" uid="uid://vtvdiogxh7mq" path="res://Assets/Decoration/LluviaDistricts/Table for cafe.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://d2mxj6gpjewd3" path="res://Assets/Trainers/MaleGenericSpritesheet.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://g3p8tm2yapqr" path="res://Assets/Decoration/LluviaCity/Mom and Pop shop.png" id="10_nm23r"]
 [ext_resource type="Texture2D" uid="uid://b4qubnqwg50t2" path="res://Assets/Decoration/LluviaDistricts/Umbrella.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://bl7nccn6wfbfr" path="res://Assets/Decoration/LluviaCity/Lluvia signs.png" id="11_nm23r"]
 [ext_resource type="Texture2D" uid="uid://b81o76iv4woj6" path="res://Assets/Decoration/LluviaCity/Fountain.png" id="12"]
 [ext_resource type="Texture2D" uid="uid://b4jcrb80t4lo" path="res://Assets/Trainers/old-man.png" id="13"]
 [ext_resource type="Texture2D" uid="uid://c2jb4666twm1w" path="res://Assets/Decoration/LluviaDistricts/Water tower.png" id="15"]
@@ -56,6 +57,9 @@ size = Vector2(88, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect7"]
 size = Vector2(88, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u15v0"]
+size = Vector2(80, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect8"]
 size = Vector2(88, 64)
@@ -438,22 +442,6 @@ polygon = PackedVector2Array(-176, 2304, -161, 2304, -161, 2319, -176, 2319)
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-176, 2320, -161, 2320, -161, 2335, -176, 2335)
 
-[node name="Paver3" type="Polygon2D" parent="ArrivalPaving" unique_id=1275704473]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-176, 2336, -161, 2336, -161, 2351, -176, 2351)
-
-[node name="Paver4" type="Polygon2D" parent="ArrivalPaving" unique_id=377529132]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-176, 2352, -161, 2352, -161, 2367, -176, 2367)
-
-[node name="Paver5" type="Polygon2D" parent="ArrivalPaving" unique_id=19443140]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-176, 2432, -161, 2432, -161, 2447, -176, 2447)
-
-[node name="Paver6" type="Polygon2D" parent="ArrivalPaving" unique_id=1320608191]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-176, 2480, -161, 2480, -161, 2495, -176, 2495)
-
 [node name="Paver7" type="Polygon2D" parent="ArrivalPaving" unique_id=131445818]
 color = Color(0.2, 0.27, 0.31, 1)
 polygon = PackedVector2Array(-160, 2288, -145, 2288, -145, 2303, -160, 2303)
@@ -469,18 +457,6 @@ polygon = PackedVector2Array(-160, 2320, -145, 2320, -145, 2335, -160, 2335)
 [node name="Paver10" type="Polygon2D" parent="ArrivalPaving" unique_id=1074874758]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-160, 2336, -145, 2336, -145, 2351, -160, 2351)
-
-[node name="Paver11" type="Polygon2D" parent="ArrivalPaving" unique_id=1984188479]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-160, 2352, -145, 2352, -145, 2367, -160, 2367)
-
-[node name="Paver12" type="Polygon2D" parent="ArrivalPaving" unique_id=874611884]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-160, 2368, -145, 2368, -145, 2383, -160, 2383)
-
-[node name="Paver13" type="Polygon2D" parent="ArrivalPaving" unique_id=711664480]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-160, 2416, -145, 2416, -145, 2431, -160, 2431)
 
 [node name="Paver14" type="Polygon2D" parent="ArrivalPaving" unique_id=1668077157]
 color = Color(0.22, 0.29, 0.33, 1)
@@ -502,14 +478,6 @@ polygon = PackedVector2Array(-144, 2336, -129, 2336, -129, 2351, -144, 2351)
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-144, 2352, -129, 2352, -129, 2367, -144, 2367)
 
-[node name="Paver19" type="Polygon2D" parent="ArrivalPaving" unique_id=497778457]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-144, 2368, -129, 2368, -129, 2383, -144, 2383)
-
-[node name="Paver20" type="Polygon2D" parent="ArrivalPaving" unique_id=291927134]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-144, 2400, -129, 2400, -129, 2415, -144, 2415)
-
 [node name="Paver21" type="Polygon2D" parent="ArrivalPaving" unique_id=1632200336]
 color = Color(0.2, 0.27, 0.31, 1)
 polygon = PackedVector2Array(-128, 2288, -113, 2288, -113, 2303, -128, 2303)
@@ -529,14 +497,6 @@ polygon = PackedVector2Array(-128, 2336, -113, 2336, -113, 2351, -128, 2351)
 [node name="Paver25" type="Polygon2D" parent="ArrivalPaving" unique_id=706426764]
 color = Color(0.2, 0.27, 0.31, 1)
 polygon = PackedVector2Array(-128, 2352, -113, 2352, -113, 2367, -128, 2367)
-
-[node name="Paver26" type="Polygon2D" parent="ArrivalPaving" unique_id=682035059]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-128, 2368, -113, 2368, -113, 2383, -128, 2383)
-
-[node name="Paver27" type="Polygon2D" parent="ArrivalPaving" unique_id=1805462873]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-128, 2384, -113, 2384, -113, 2399, -128, 2399)
 
 [node name="Paver28" type="Polygon2D" parent="ArrivalPaving" unique_id=1787795088]
 color = Color(0.22, 0.29, 0.33, 1)
@@ -561,18 +521,6 @@ polygon = PackedVector2Array(-112, 2352, -97, 2352, -97, 2367, -112, 2367)
 [node name="Paver33" type="Polygon2D" parent="ArrivalPaving" unique_id=782372001]
 color = Color(0.2, 0.27, 0.31, 1)
 polygon = PackedVector2Array(-112, 2368, -97, 2368, -97, 2383, -112, 2383)
-
-[node name="Paver34" type="Polygon2D" parent="ArrivalPaving" unique_id=441644092]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-112, 2384, -97, 2384, -97, 2399, -112, 2399)
-
-[node name="Paver35" type="Polygon2D" parent="ArrivalPaving" unique_id=241701406]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-112, 2400, -97, 2400, -97, 2415, -112, 2415)
-
-[node name="Paver36" type="Polygon2D" parent="ArrivalPaving" unique_id=1075004422]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-112, 2416, -97, 2416, -97, 2431, -112, 2431)
 
 [node name="Paver37" type="Polygon2D" parent="ArrivalPaving" unique_id=989377111]
 color = Color(0.2, 0.27, 0.31, 1)
@@ -605,14 +553,6 @@ polygon = PackedVector2Array(-96, 2384, -81, 2384, -81, 2399, -96, 2399)
 [node name="Paver44" type="Polygon2D" parent="ArrivalPaving" unique_id=521181787]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-96, 2400, -81, 2400, -81, 2415, -96, 2415)
-
-[node name="Paver45" type="Polygon2D" parent="ArrivalPaving" unique_id=1431987870]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-96, 2416, -81, 2416, -81, 2431, -96, 2431)
-
-[node name="Paver46" type="Polygon2D" parent="ArrivalPaving" unique_id=1385434020]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-96, 2432, -81, 2432, -81, 2447, -96, 2447)
 
 [node name="Paver47" type="Polygon2D" parent="ArrivalPaving" unique_id=889108919]
 color = Color(0.22, 0.29, 0.33, 1)
@@ -649,14 +589,6 @@ polygon = PackedVector2Array(-80, 2400, -65, 2400, -65, 2415, -80, 2415)
 [node name="Paver55" type="Polygon2D" parent="ArrivalPaving" unique_id=867165218]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-80, 2416, -65, 2416, -65, 2431, -80, 2431)
-
-[node name="Paver56" type="Polygon2D" parent="ArrivalPaving" unique_id=1624762491]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-80, 2432, -65, 2432, -65, 2447, -80, 2447)
-
-[node name="Paver57" type="Polygon2D" parent="ArrivalPaving" unique_id=1762711443]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-80, 2448, -65, 2448, -65, 2463, -80, 2463)
 
 [node name="Paver58" type="Polygon2D" parent="ArrivalPaving" unique_id=1251269848]
 color = Color(0.2, 0.27, 0.31, 1)
@@ -697,14 +629,6 @@ polygon = PackedVector2Array(-64, 2416, -49, 2416, -49, 2431, -64, 2431)
 [node name="Paver67" type="Polygon2D" parent="ArrivalPaving" unique_id=1190182075]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-64, 2432, -49, 2432, -49, 2447, -64, 2447)
-
-[node name="Paver68" type="Polygon2D" parent="ArrivalPaving" unique_id=161067984]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-64, 2448, -49, 2448, -49, 2463, -64, 2463)
-
-[node name="Paver69" type="Polygon2D" parent="ArrivalPaving" unique_id=987135025]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-64, 2464, -49, 2464, -49, 2479, -64, 2479)
 
 [node name="Paver70" type="Polygon2D" parent="ArrivalPaving" unique_id=701994676]
 color = Color(0.22, 0.29, 0.33, 1)
@@ -749,14 +673,6 @@ polygon = PackedVector2Array(-48, 2432, -33, 2432, -33, 2447, -48, 2447)
 [node name="Paver80" type="Polygon2D" parent="ArrivalPaving" unique_id=1420842574]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-48, 2448, -33, 2448, -33, 2463, -48, 2463)
-
-[node name="Paver81" type="Polygon2D" parent="ArrivalPaving" unique_id=1489531071]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-48, 2464, -33, 2464, -33, 2479, -48, 2479)
-
-[node name="Paver82" type="Polygon2D" parent="ArrivalPaving" unique_id=374102525]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-48, 2480, -33, 2480, -33, 2495, -48, 2495)
 
 [node name="Paver83" type="Polygon2D" parent="ArrivalPaving" unique_id=1436563965]
 color = Color(0.2, 0.27, 0.31, 1)
@@ -805,10 +721,6 @@ polygon = PackedVector2Array(-32, 2448, -17, 2448, -17, 2463, -32, 2463)
 [node name="Paver94" type="Polygon2D" parent="ArrivalPaving" unique_id=1043898677]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-32, 2464, -17, 2464, -17, 2479, -32, 2479)
-
-[node name="Paver95" type="Polygon2D" parent="ArrivalPaving" unique_id=1237797115]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-32, 2480, -17, 2480, -17, 2495, -32, 2495)
 
 [node name="Paver96" type="Polygon2D" parent="ArrivalPaving" unique_id=872350362]
 color = Color(0.22, 0.29, 0.33, 1)
@@ -1454,30 +1366,6 @@ polygon = PackedVector2Array(-176, 2576, -161, 2576, -161, 2591, -176, 2591)
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-176, 2592, -161, 2592, -161, 2607, -176, 2607)
 
-[node name="Paver256" type="Polygon2D" parent="ShopPaving" unique_id=863495963]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-176, 2608, -161, 2608, -161, 2623, -176, 2623)
-
-[node name="Paver257" type="Polygon2D" parent="ShopPaving" unique_id=1760660208]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-176, 2624, -161, 2624, -161, 2639, -176, 2639)
-
-[node name="Paver258" type="Polygon2D" parent="ShopPaving" unique_id=1373465652]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-176, 2640, -161, 2640, -161, 2655, -176, 2655)
-
-[node name="Paver259" type="Polygon2D" parent="ShopPaving" unique_id=539397658]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-176, 2832, -161, 2832, -161, 2847, -176, 2847)
-
-[node name="Paver260" type="Polygon2D" parent="ShopPaving" unique_id=1614369646]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-176, 2848, -161, 2848, -161, 2863, -176, 2863)
-
-[node name="Paver261" type="Polygon2D" parent="ShopPaving" unique_id=1452445132]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-176, 2864, -161, 2864, -161, 2879, -176, 2879)
-
 [node name="Paver262" type="Polygon2D" parent="ShopPaving" unique_id=1469368241]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-160, 2544, -145, 2544, -145, 2559, -160, 2559)
@@ -1501,26 +1389,6 @@ polygon = PackedVector2Array(-160, 2608, -145, 2608, -145, 2623, -160, 2623)
 [node name="Paver267" type="Polygon2D" parent="ShopPaving" unique_id=1132047899]
 color = Color(0.2, 0.27, 0.31, 1)
 polygon = PackedVector2Array(-160, 2624, -145, 2624, -145, 2639, -160, 2639)
-
-[node name="Paver268" type="Polygon2D" parent="ShopPaving" unique_id=320952440]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-160, 2640, -145, 2640, -145, 2655, -160, 2655)
-
-[node name="Paver269" type="Polygon2D" parent="ShopPaving" unique_id=705327898]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-160, 2656, -145, 2656, -145, 2671, -160, 2671)
-
-[node name="Paver270" type="Polygon2D" parent="ShopPaving" unique_id=1272970023]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-160, 2672, -145, 2672, -145, 2687, -160, 2687)
-
-[node name="Paver271" type="Polygon2D" parent="ShopPaving" unique_id=507253578]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-160, 2688, -145, 2688, -145, 2703, -160, 2703)
-
-[node name="Paver272" type="Polygon2D" parent="ShopPaving" unique_id=1450805536]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-160, 2864, -145, 2864, -145, 2879, -160, 2879)
 
 [node name="Paver273" type="Polygon2D" parent="ShopPaving" unique_id=771414830]
 color = Color(0.2, 0.27, 0.31, 1)
@@ -1557,18 +1425,6 @@ polygon = PackedVector2Array(-144, 2656, -129, 2656, -129, 2671, -144, 2671)
 [node name="Paver281" type="Polygon2D" parent="ShopPaving" unique_id=1092970249]
 color = Color(0.2, 0.27, 0.31, 1)
 polygon = PackedVector2Array(-144, 2672, -129, 2672, -129, 2687, -144, 2687)
-
-[node name="Paver282" type="Polygon2D" parent="ShopPaving" unique_id=109854930]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-144, 2688, -129, 2688, -129, 2703, -144, 2703)
-
-[node name="Paver283" type="Polygon2D" parent="ShopPaving" unique_id=1856231788]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-144, 2704, -129, 2704, -129, 2719, -144, 2719)
-
-[node name="Paver284" type="Polygon2D" parent="ShopPaving" unique_id=483534256]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-144, 2720, -129, 2720, -129, 2735, -144, 2735)
 
 [node name="Paver285" type="Polygon2D" parent="ShopPaving" unique_id=1207273816]
 color = Color(0.22, 0.29, 0.33, 1)
@@ -1613,22 +1469,6 @@ polygon = PackedVector2Array(-128, 2688, -113, 2688, -113, 2703, -128, 2703)
 [node name="Paver295" type="Polygon2D" parent="ShopPaving" unique_id=1929723315]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-128, 2704, -113, 2704, -113, 2719, -128, 2719)
-
-[node name="Paver296" type="Polygon2D" parent="ShopPaving" unique_id=650630545]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-128, 2720, -113, 2720, -113, 2735, -128, 2735)
-
-[node name="Paver297" type="Polygon2D" parent="ShopPaving" unique_id=278724674]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-128, 2736, -113, 2736, -113, 2751, -128, 2751)
-
-[node name="Paver298" type="Polygon2D" parent="ShopPaving" unique_id=316416600]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-128, 2752, -113, 2752, -113, 2767, -128, 2767)
-
-[node name="Paver299" type="Polygon2D" parent="ShopPaving" unique_id=1352229324]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-128, 2768, -113, 2768, -113, 2783, -128, 2783)
 
 [node name="Paver300" type="Polygon2D" parent="ShopPaving" unique_id=387480318]
 color = Color(0.2, 0.27, 0.31, 1)
@@ -1685,18 +1525,6 @@ polygon = PackedVector2Array(-112, 2736, -97, 2736, -97, 2751, -112, 2751)
 [node name="Paver313" type="Polygon2D" parent="ShopPaving" unique_id=1143440188]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-112, 2752, -97, 2752, -97, 2767, -112, 2767)
-
-[node name="Paver314" type="Polygon2D" parent="ShopPaving" unique_id=201138277]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-112, 2768, -97, 2768, -97, 2783, -112, 2783)
-
-[node name="Paver315" type="Polygon2D" parent="ShopPaving" unique_id=1860778167]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-112, 2784, -97, 2784, -97, 2799, -112, 2799)
-
-[node name="Paver316" type="Polygon2D" parent="ShopPaving" unique_id=1341570564]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-112, 2800, -97, 2800, -97, 2815, -112, 2815)
 
 [node name="Paver317" type="Polygon2D" parent="ShopPaving" unique_id=1801982161]
 color = Color(0.22, 0.29, 0.33, 1)
@@ -1761,18 +1589,6 @@ polygon = PackedVector2Array(-96, 2768, -81, 2768, -81, 2783, -96, 2783)
 [node name="Paver332" type="Polygon2D" parent="ShopPaving" unique_id=1996867915]
 color = Color(0.2, 0.27, 0.31, 1)
 polygon = PackedVector2Array(-96, 2784, -81, 2784, -81, 2799, -96, 2799)
-
-[node name="Paver333" type="Polygon2D" parent="ShopPaving" unique_id=1755095024]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-96, 2800, -81, 2800, -81, 2815, -96, 2815)
-
-[node name="Paver334" type="Polygon2D" parent="ShopPaving" unique_id=1899548470]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-96, 2816, -81, 2816, -81, 2831, -96, 2831)
-
-[node name="Paver335" type="Polygon2D" parent="ShopPaving" unique_id=1883001102]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-96, 2832, -81, 2832, -81, 2847, -96, 2847)
 
 [node name="Paver336" type="Polygon2D" parent="ShopPaving" unique_id=1736405210]
 color = Color(0.2, 0.27, 0.31, 1)
@@ -1845,14 +1661,6 @@ polygon = PackedVector2Array(-80, 2800, -65, 2800, -65, 2815, -80, 2815)
 [node name="Paver353" type="Polygon2D" parent="ShopPaving" unique_id=1475757095]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-80, 2816, -65, 2816, -65, 2831, -80, 2831)
-
-[node name="Paver354" type="Polygon2D" parent="ShopPaving" unique_id=869443685]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-80, 2832, -65, 2832, -65, 2847, -80, 2847)
-
-[node name="Paver355" type="Polygon2D" parent="ShopPaving" unique_id=643643751]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-80, 2848, -65, 2848, -65, 2863, -80, 2863)
 
 [node name="Paver356" type="Polygon2D" parent="ShopPaving" unique_id=1101897831]
 color = Color(0.22, 0.29, 0.33, 1)
@@ -1929,14 +1737,6 @@ polygon = PackedVector2Array(-64, 2816, -49, 2816, -49, 2831, -64, 2831)
 [node name="Paver374" type="Polygon2D" parent="ShopPaving" unique_id=1406389857]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-64, 2832, -49, 2832, -49, 2847, -64, 2847)
-
-[node name="Paver375" type="Polygon2D" parent="ShopPaving" unique_id=1994156108]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-64, 2848, -49, 2848, -49, 2863, -64, 2863)
-
-[node name="Paver376" type="Polygon2D" parent="ShopPaving" unique_id=1420074455]
-color = Color(0.22, 0.29, 0.33, 1)
-polygon = PackedVector2Array(-64, 2864, -49, 2864, -49, 2879, -64, 2879)
 
 [node name="Paver377" type="Polygon2D" parent="ShopPaving" unique_id=1886646040]
 color = Color(0.2, 0.27, 0.31, 1)
@@ -2017,10 +1817,6 @@ polygon = PackedVector2Array(-48, 2832, -33, 2832, -33, 2847, -48, 2847)
 [node name="Paver396" type="Polygon2D" parent="ShopPaving" unique_id=1190352286]
 color = Color(0.22, 0.29, 0.33, 1)
 polygon = PackedVector2Array(-48, 2848, -33, 2848, -33, 2863, -48, 2863)
-
-[node name="Paver397" type="Polygon2D" parent="ShopPaving" unique_id=241835300]
-color = Color(0.2, 0.27, 0.31, 1)
-polygon = PackedVector2Array(-48, 2864, -33, 2864, -33, 2879, -48, 2879)
 
 [node name="Paver398" type="Polygon2D" parent="ShopPaving" unique_id=2101479270]
 color = Color(0.22, 0.29, 0.33, 1)
@@ -7127,30 +6923,13 @@ position = Vector2(4, -31)
 texture = ExtResource("4_u15v0")
 
 [node name="BusTimetable" type="Node2D" parent="." unique_id=324858648]
-position = Vector2(448, -272)
+position = Vector2(456, -272)
 
-[node name="Post" type="Polygon2D" parent="BusTimetable" unique_id=2130920513]
-color = Color(0.37, 0.31, 0.23, 1)
-polygon = PackedVector2Array(-2, -16, 2, -16, 2, 0, -2, 0)
-
-[node name="Frame" type="Polygon2D" parent="BusTimetable" unique_id=901248347]
-color = Color(0.16, 0.23, 0.28, 1)
-polygon = PackedVector2Array(-36, -36, 36, -36, 36, -12, -36, -12)
-
-[node name="Face" type="Polygon2D" parent="BusTimetable" unique_id=430987886]
-color = Color(0.1, 0.29, 0.39, 1)
-polygon = PackedVector2Array(-34, -34, 34, -34, 34, -14, -34, -14)
-
-[node name="Label107" type="Label" parent="BusTimetable" unique_id=999010924]
-offset_left = -34.0
-offset_top = -32.0
-offset_right = 34.0
-offset_bottom = -12.0
-theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
-theme_override_font_sizes/font_size = 8
-text = "HEIGHTS BUS"
-horizontal_alignment = 1
+[node name="Sprite2D" type="Sprite2D" parent="BusTimetable" unique_id=622714048]
+position = Vector2(0, -8)
+texture = ExtResource("11_nm23r")
+hframes = 7
+frame = 3
 
 [node name="Body" type="StaticBody2D" parent="BusTimetable" unique_id=96771920]
 collision_layer = 2
@@ -7162,7 +6941,7 @@ shape = SubResource("Rect3")
 
 [node name="Interaction" type="Marker2D" parent="BusTimetable" unique_id=500056780 groups=["lluvia_interactables"]]
 position = Vector2(0, -8)
-metadata/actor_id = "bus"
+metadata/actor_id = "bus_sign"
 
 [node name="BusDriver" type="Node2D" parent="." unique_id=48345577]
 y_sort_enabled = true
@@ -7239,6 +7018,23 @@ collision_mask = 0
 position = Vector2(0, -32)
 shape = SubResource("Rect7")
 
+[node name="MomPopShop" type="Node2D" parent="." unique_id=807472230]
+y_sort_enabled = true
+position = Vector2(600, 32)
+
+[node name="Sprite" type="Sprite2D" parent="MomPopShop" unique_id=1104563319]
+texture_filter = 1
+position = Vector2(0, -40)
+texture = ExtResource("10_nm23r")
+
+[node name="Body" type="StaticBody2D" parent="MomPopShop" unique_id=1317761994]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="MomPopShop/Body" unique_id=41757032]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_u15v0")
+
 [node name="SouthTower" type="Node2D" parent="." unique_id=1486367561]
 y_sort_enabled = true
 position = Vector2(304, 496)
@@ -7291,30 +7087,13 @@ position = Vector2(0, -10)
 shape = SubResource("Rect10")
 
 [node name="ShopSign" type="Node2D" parent="." unique_id=38767211]
-position = Vector2(560, 64)
+position = Vector2(568, 64)
 
-[node name="Post" type="Polygon2D" parent="ShopSign" unique_id=1382259010]
-color = Color(0.37, 0.31, 0.23, 1)
-polygon = PackedVector2Array(-2, -16, 2, -16, 2, 0, -2, 0)
-
-[node name="Frame" type="Polygon2D" parent="ShopSign" unique_id=435910833]
-color = Color(0.16, 0.23, 0.28, 1)
-polygon = PackedVector2Array(-36, -36, 36, -36, 36, -12, -36, -12)
-
-[node name="Face" type="Polygon2D" parent="ShopSign" unique_id=1745373688]
-color = Color(0.1, 0.29, 0.39, 1)
-polygon = PackedVector2Array(-34, -34, 34, -34, 34, -14, -34, -14)
-
-[node name="Label156" type="Label" parent="ShopSign" unique_id=1358126255]
-offset_left = -34.0
-offset_top = -32.0
-offset_right = 34.0
-offset_bottom = -12.0
-theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
-theme_override_font_sizes/font_size = 8
-text = "MOM & POP"
-horizontal_alignment = 1
+[node name="Sprite2D" type="Sprite2D" parent="ShopSign" unique_id=1300724930]
+texture_filter = 1
+position = Vector2(0, -8)
+texture = ExtResource("11_nm23r")
+hframes = 7
 
 [node name="Body" type="StaticBody2D" parent="ShopSign" unique_id=410880715]
 collision_layer = 2
@@ -7326,11 +7105,11 @@ shape = SubResource("Rect14")
 
 [node name="Interaction" type="Marker2D" parent="ShopSign" unique_id=2062170413 groups=["lluvia_interactables"]]
 position = Vector2(0, -8)
-metadata/actor_id = "shop"
+metadata/actor_id = "shop_sign"
 
 [node name="Shopkeeper" type="Node2D" parent="." unique_id=1649995779]
 y_sort_enabled = true
-position = Vector2(504, 64)
+position = Vector2(552, 48)
 
 [node name="Sprite" type="Sprite2D" parent="Shopkeeper" unique_id=1977456390]
 texture_filter = 1
@@ -7354,7 +7133,7 @@ metadata/actor_id = "shop"
 
 [node name="ShopWitness" type="Node2D" parent="." unique_id=2130078658]
 y_sort_enabled = true
-position = Vector2(632, 64)
+position = Vector2(680, 64)
 
 [node name="Sprite" type="Sprite2D" parent="ShopWitness" unique_id=186775895]
 texture_filter = 1
@@ -7765,30 +7544,13 @@ position = Vector2(0, -8)
 metadata/actor_id = "spectator"
 
 [node name="RallyNotice" type="Node2D" parent="." unique_id=823330235]
-position = Vector2(992, -144)
+position = Vector2(1000, -144)
 
-[node name="Post" type="Polygon2D" parent="RallyNotice" unique_id=713366469]
-color = Color(0.37, 0.31, 0.23, 1)
-polygon = PackedVector2Array(-2, -16, 2, -16, 2, 0, -2, 0)
-
-[node name="Frame" type="Polygon2D" parent="RallyNotice" unique_id=842290292]
-color = Color(0.16, 0.23, 0.28, 1)
-polygon = PackedVector2Array(-36, -36, 36, -36, 36, -12, -36, -12)
-
-[node name="Face" type="Polygon2D" parent="RallyNotice" unique_id=1203292200]
-color = Color(0.1, 0.29, 0.39, 1)
-polygon = PackedVector2Array(-34, -34, 34, -34, 34, -14, -34, -14)
-
-[node name="Label263" type="Label" parent="RallyNotice" unique_id=1666455108]
-offset_left = -34.0
-offset_top = -32.0
-offset_right = 34.0
-offset_bottom = -12.0
-theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
-theme_override_font_sizes/font_size = 8
-text = "WATER TOWER"
-horizontal_alignment = 1
+[node name="Sprite2D" type="Sprite2D" parent="RallyNotice" unique_id=473603228]
+position = Vector2(0, -8)
+texture = ExtResource("11_nm23r")
+hframes = 7
+frame = 4
 
 [node name="Body" type="StaticBody2D" parent="RallyNotice" unique_id=555713512]
 collision_layer = 2
@@ -7800,7 +7562,7 @@ shape = SubResource("Rect34")
 
 [node name="Interaction" type="Marker2D" parent="RallyNotice" unique_id=1109599736 groups=["lluvia_interactables"]]
 position = Vector2(0, -8)
-metadata/actor_id = "rally_notice"
+metadata/actor_id = "tower_sign"
 
 [node name="WorkshopTower" type="Node2D" parent="." unique_id=1522604148]
 y_sort_enabled = true
@@ -7919,30 +7681,13 @@ position = Vector2(0, -8)
 metadata/actor_id = "harvester"
 
 [node name="WorkshopSign" type="Node2D" parent="." unique_id=2063247408]
-position = Vector2(1344, 176)
+position = Vector2(1352, 176)
 
-[node name="Post" type="Polygon2D" parent="WorkshopSign" unique_id=1503372047]
-color = Color(0.37, 0.31, 0.23, 1)
-polygon = PackedVector2Array(-2, -16, 2, -16, 2, 0, -2, 0)
-
-[node name="Frame" type="Polygon2D" parent="WorkshopSign" unique_id=679081787]
-color = Color(0.16, 0.23, 0.28, 1)
-polygon = PackedVector2Array(-36, -36, 36, -36, 36, -12, -36, -12)
-
-[node name="Face" type="Polygon2D" parent="WorkshopSign" unique_id=751069559]
-color = Color(0.1, 0.29, 0.39, 1)
-polygon = PackedVector2Array(-34, -34, 34, -34, 34, -14, -34, -14)
-
-[node name="Label297" type="Label" parent="WorkshopSign" unique_id=618202979]
-offset_left = -34.0
-offset_top = -32.0
-offset_right = 34.0
-offset_bottom = -12.0
-theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
-theme_override_font_sizes/font_size = 8
-text = "SHARD LAB"
-horizontal_alignment = 1
+[node name="Sprite2D" type="Sprite2D" parent="WorkshopSign" unique_id=1133970138]
+position = Vector2(0, -8)
+texture = ExtResource("11_nm23r")
+hframes = 7
+frame = 1
 
 [node name="Body" type="StaticBody2D" parent="WorkshopSign" unique_id=891793001]
 collision_layer = 2
@@ -8094,30 +7839,13 @@ position = Vector2(9, -30)
 texture = ExtResource("11")
 
 [node name="SpellingBoard" type="Node2D" parent="." unique_id=1687400871]
-position = Vector2(1136, 368)
+position = Vector2(1144, 368)
 
-[node name="Post" type="Polygon2D" parent="SpellingBoard" unique_id=420570484]
-color = Color(0.37, 0.31, 0.23, 1)
-polygon = PackedVector2Array(-2, -16, 2, -16, 2, 0, -2, 0)
-
-[node name="Frame" type="Polygon2D" parent="SpellingBoard" unique_id=823125658]
-color = Color(0.16, 0.23, 0.28, 1)
-polygon = PackedVector2Array(-36, -36, 36, -36, 36, -12, -36, -12)
-
-[node name="Face" type="Polygon2D" parent="SpellingBoard" unique_id=1812778207]
-color = Color(0.1, 0.29, 0.39, 1)
-polygon = PackedVector2Array(-34, -34, 34, -34, 34, -14, -34, -14)
-
-[node name="Label335" type="Label" parent="SpellingBoard" unique_id=730890221]
-offset_left = -34.0
-offset_top = -32.0
-offset_right = 34.0
-offset_bottom = -12.0
-theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
-theme_override_font_sizes/font_size = 8
-text = "TEAM SPELLING"
-horizontal_alignment = 1
+[node name="Sprite2D" type="Sprite2D" parent="SpellingBoard" unique_id=397522099]
+position = Vector2(0, -8)
+texture = ExtResource("11_nm23r")
+hframes = 7
+frame = 5
 
 [node name="Body" type="StaticBody2D" parent="SpellingBoard" unique_id=1798159381]
 collision_layer = 2
@@ -8129,7 +7857,7 @@ shape = SubResource("Rect48")
 
 [node name="Interaction" type="Marker2D" parent="SpellingBoard" unique_id=1107751505 groups=["lluvia_interactables"]]
 position = Vector2(0, -8)
-metadata/actor_id = "spelling"
+metadata/actor_id = "spelling_sign"
 
 [node name="MarketVisitor" type="Node2D" parent="." unique_id=1959463217]
 y_sort_enabled = true
@@ -8204,30 +7932,13 @@ position = Vector2(0, -24)
 texture = ExtResource("26")
 
 [node name="JungleDirections" type="Node2D" parent="." unique_id=1984124006]
-position = Vector2(1888, -576)
+position = Vector2(1896, -576)
 
-[node name="Post" type="Polygon2D" parent="JungleDirections" unique_id=1760601887]
-color = Color(0.37, 0.31, 0.23, 1)
-polygon = PackedVector2Array(-2, -16, 2, -16, 2, 0, -2, 0)
-
-[node name="Frame" type="Polygon2D" parent="JungleDirections" unique_id=800252909]
-color = Color(0.16, 0.23, 0.28, 1)
-polygon = PackedVector2Array(-36, -36, 36, -36, 36, -12, -36, -12)
-
-[node name="Face" type="Polygon2D" parent="JungleDirections" unique_id=384760752]
-color = Color(0.1, 0.29, 0.39, 1)
-polygon = PackedVector2Array(-34, -34, 34, -34, 34, -14, -34, -14)
-
-[node name="Label360" type="Label" parent="JungleDirections" unique_id=1929783779]
-offset_left = -34.0
-offset_top = -32.0
-offset_right = 34.0
-offset_bottom = -12.0
-theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
-theme_override_font_sizes/font_size = 8
-text = "CONCRETE JUNGLE"
-horizontal_alignment = 1
+[node name="Sprite2D" type="Sprite2D" parent="JungleDirections" unique_id=12181359]
+position = Vector2(0, -8)
+texture = ExtResource("11_nm23r")
+hframes = 7
+frame = 6
 
 [node name="Body" type="StaticBody2D" parent="JungleDirections" unique_id=928004473]
 collision_layer = 2
@@ -8917,30 +8628,13 @@ position = Vector2(0, -8)
 texture = ExtResource("30")
 
 [node name="EntrySign" type="Node2D" parent="." unique_id=1115556600]
-position = Vector2(0, 400)
+position = Vector2(8, 400)
 
-[node name="Post" type="Polygon2D" parent="EntrySign" unique_id=273798728]
-color = Color(0.37, 0.31, 0.23, 1)
-polygon = PackedVector2Array(-2, -16, 2, -16, 2, 0, -2, 0)
-
-[node name="Frame" type="Polygon2D" parent="EntrySign" unique_id=1543280272]
-color = Color(0.16, 0.23, 0.28, 1)
-polygon = PackedVector2Array(-36, -36, 36, -36, 36, -12, -36, -12)
-
-[node name="Face" type="Polygon2D" parent="EntrySign" unique_id=209782598]
-color = Color(0.1, 0.29, 0.39, 1)
-polygon = PackedVector2Array(-34, -34, 34, -34, 34, -14, -34, -14)
-
-[node name="Label545" type="Label" parent="EntrySign" unique_id=1017524670]
-offset_left = -34.0
-offset_top = -32.0
-offset_right = 34.0
-offset_bottom = -12.0
-theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
-theme_override_font_sizes/font_size = 8
-text = "LLUVIA CITY"
-horizontal_alignment = 1
+[node name="Sprite2D" type="Sprite2D" parent="EntrySign" unique_id=190443699]
+position = Vector2(0, -8)
+texture = ExtResource("11_nm23r")
+hframes = 7
+frame = 2
 
 [node name="Body" type="StaticBody2D" parent="EntrySign" unique_id=2043204052]
 collision_layer = 2
@@ -8952,7 +8646,7 @@ shape = SubResource("Rect119")
 
 [node name="Interaction" type="Marker2D" parent="EntrySign" unique_id=1601451947 groups=["lluvia_interactables"]]
 position = Vector2(0, -8)
-metadata/actor_id = "welcome"
+metadata/actor_id = "entry_sign"
 
 [node name="UmbrellaGreeter" type="Node2D" parent="." unique_id=440559855]
 y_sort_enabled = true
