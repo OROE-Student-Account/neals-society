@@ -21,7 +21,7 @@ func _ready() -> void:
 	var crisp_font: FontFile = crisp_theme.default_font.duplicate()
 	crisp_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 	crisp_font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-	crisp_font.oversampling = 1.0
+	crisp_font.oversampling = 5.0 # keep this at a number like 5
 	crisp_theme.default_font = crisp_font
 	for control in find_children("*", "Control", true, false):
 		control.theme = crisp_theme

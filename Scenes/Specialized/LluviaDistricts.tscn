@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://cw4lhdlnrwiqj" path="res://Assets/Decoration/LluviaDistricts/Skyscraper diff shape.png" id="6"]
 [ext_resource type="Texture2D" uid="uid://cgrewia5vdlgr" path="res://Assets/Decoration/Grawaii/Food stand.png" id="7"]
 [ext_resource type="Texture2D" uid="uid://vtvdiogxh7mq" path="res://Assets/Decoration/LluviaDistricts/Table for cafe.png" id="8"]
-[ext_resource type="Texture2D" uid="uid://bgnurxg7t6257" path="res://Assets/Decoration/LluviaDistricts/Chair for cafe.png" id="9"]
 [ext_resource type="Texture2D" uid="uid://d2mxj6gpjewd3" path="res://Assets/Trainers/MaleGenericSpritesheet.png" id="10"]
 [ext_resource type="Texture2D" uid="uid://b4qubnqwg50t2" path="res://Assets/Decoration/LluviaDistricts/Umbrella.png" id="11"]
 [ext_resource type="Texture2D" uid="uid://b81o76iv4woj6" path="res://Assets/Decoration/LluviaCity/Fountain.png" id="12"]
@@ -18,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://c2jb4666twm1w" path="res://Assets/Decoration/LluviaDistricts/Water tower.png" id="15"]
 [ext_resource type="Texture2D" uid="uid://nyppwow4vyho" path="res://Assets/Decoration/Universal/rammarG flag.png" id="16"]
 [ext_resource type="Texture2D" uid="uid://n28nqiepycgk" path="res://Assets/Decoration/Universal/rammarG banner 2.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://bhu3n06qut4jk" path="res://Assets/Decoration/Universal/Quest board.png" id="17_nm23r"]
 [ext_resource type="Texture2D" uid="uid://bu03qnevtvpnr" path="res://Assets/Trainers/rammarGTrainer1.png" id="18"]
 [ext_resource type="Texture2D" uid="uid://diugpxlfotomv" path="res://Assets/Trainers/rammarGMemberMohawkSpritesheet-export.png" id="19"]
 [ext_resource type="Texture2D" uid="uid://1jbyd38npd44" path="res://Assets/Decoration/LluviaCity/Skyscraper 1.png" id="20"]
@@ -65,15 +65,6 @@ size = Vector2(88, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect10"]
 size = Vector2(32, 20)
-
-[sub_resource type="RectangleShape2D" id="Rect11"]
-size = Vector2(48, 32)
-
-[sub_resource type="RectangleShape2D" id="Rect12"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="Rect13"]
-size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="Rect14"]
 size = Vector2(16, 16)
@@ -270,18 +261,6 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="RectangleShape2D" id="Rect73"]
-size = Vector2(8, 8)
-
-[sub_resource type="Gradient" id="GlowGradient6"]
-colors = PackedColorArray(1, 0.73, 0.3, 0.28, 1, 0.65, 0.2, 0)
-
-[sub_resource type="GradientTexture2D" id="GlowTexture6"]
-gradient = SubResource("GlowGradient6")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
 [sub_resource type="RectangleShape2D" id="Rect76"]
 size = Vector2(8, 8)
 
@@ -326,18 +305,6 @@ colors = PackedColorArray(1, 0.73, 0.3, 0.28, 1, 0.65, 0.2, 0)
 
 [sub_resource type="GradientTexture2D" id="GlowTexture10"]
 gradient = SubResource("GlowGradient10")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="RectangleShape2D" id="Rect88"]
-size = Vector2(8, 8)
-
-[sub_resource type="Gradient" id="GlowGradient11"]
-colors = PackedColorArray(1, 0.73, 0.3, 0.28, 1, 0.65, 0.2, 0)
-
-[sub_resource type="GradientTexture2D" id="GlowTexture11"]
-gradient = SubResource("GlowGradient11")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
@@ -415,9 +382,6 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [sub_resource type="RectangleShape2D" id="Rect109"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="Rect110"]
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="Rect111"]
@@ -7163,7 +7127,7 @@ position = Vector2(4, -31)
 texture = ExtResource("4_u15v0")
 
 [node name="BusTimetable" type="Node2D" parent="." unique_id=324858648]
-position = Vector2(288, -256)
+position = Vector2(448, -272)
 
 [node name="Post" type="Polygon2D" parent="BusTimetable" unique_id=2130920513]
 color = Color(0.37, 0.31, 0.23, 1)
@@ -7325,57 +7289,6 @@ collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="ShopStall/Body" unique_id=1994270735]
 position = Vector2(0, -10)
 shape = SubResource("Rect10")
-
-[node name="ShopTable" type="Node2D" parent="." unique_id=1670482135]
-y_sort_enabled = true
-position = Vector2(544, 0)
-
-[node name="Sprite" type="Sprite2D" parent="ShopTable" unique_id=766902002]
-texture_filter = 1
-position = Vector2(0, -24)
-texture = ExtResource("8")
-
-[node name="Body" type="StaticBody2D" parent="ShopTable" unique_id=1447626015]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Collision" type="CollisionShape2D" parent="ShopTable/Body" unique_id=220262195]
-position = Vector2(0, -16)
-shape = SubResource("Rect11")
-
-[node name="CafeChairA" type="Node2D" parent="." unique_id=1940950509]
-y_sort_enabled = true
-position = Vector2(512, 32)
-
-[node name="Sprite" type="Sprite2D" parent="CafeChairA" unique_id=1032394536]
-texture_filter = 1
-position = Vector2(0, -16)
-texture = ExtResource("9")
-
-[node name="Body" type="StaticBody2D" parent="CafeChairA" unique_id=519539005]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Collision" type="CollisionShape2D" parent="CafeChairA/Body" unique_id=1714891867]
-position = Vector2(0, -8)
-shape = SubResource("Rect12")
-
-[node name="CafeChairB" type="Node2D" parent="." unique_id=534830562]
-y_sort_enabled = true
-position = Vector2(592, 32)
-
-[node name="Sprite" type="Sprite2D" parent="CafeChairB" unique_id=40877494]
-texture_filter = 1
-position = Vector2(0, -16)
-texture = ExtResource("9")
-
-[node name="Body" type="StaticBody2D" parent="CafeChairB" unique_id=1513495711]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Collision" type="CollisionShape2D" parent="CafeChairB/Body" unique_id=1813409602]
-position = Vector2(0, -8)
-shape = SubResource("Rect13")
 
 [node name="ShopSign" type="Node2D" parent="." unique_id=38767211]
 position = Vector2(560, 64)
@@ -7618,41 +7531,22 @@ shape = SubResource("Rect23")
 position = Vector2(0, -8)
 metadata/actor_id = "fan"
 
-[node name="CityBoard" type="Node2D" parent="." unique_id=43651810]
+[node name="Lluvia QuestBoard" type="Node2D" parent="." unique_id=43651810]
 position = Vector2(992, 16)
 
-[node name="Post" type="Polygon2D" parent="CityBoard" unique_id=1789307951]
-color = Color(0.37, 0.31, 0.23, 1)
-polygon = PackedVector2Array(-2, -16, 2, -16, 2, 0, -2, 0)
+[node name="Sprite2D" type="Sprite2D" parent="Lluvia QuestBoard" unique_id=718941063]
+position = Vector2(8, -8)
+texture = ExtResource("17_nm23r")
 
-[node name="Frame" type="Polygon2D" parent="CityBoard" unique_id=1880242271]
-color = Color(0.16, 0.23, 0.28, 1)
-polygon = PackedVector2Array(-36, -36, 36, -36, 36, -12, -36, -12)
-
-[node name="Face" type="Polygon2D" parent="CityBoard" unique_id=989003357]
-color = Color(0.1, 0.29, 0.39, 1)
-polygon = PackedVector2Array(-34, -34, 34, -34, 34, -14, -34, -14)
-
-[node name="Label209" type="Label" parent="CityBoard" unique_id=2069349162]
-offset_left = -34.0
-offset_top = -32.0
-offset_right = 34.0
-offset_bottom = -12.0
-theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
-theme_override_font_sizes/font_size = 8
-text = "QUEST BOARD"
-horizontal_alignment = 1
-
-[node name="Body" type="StaticBody2D" parent="CityBoard" unique_id=798004560]
+[node name="Body" type="StaticBody2D" parent="Lluvia QuestBoard" unique_id=798004560]
 collision_layer = 2
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape2D" parent="CityBoard/Body" unique_id=566143216]
-position = Vector2(0, -8)
+[node name="Collision" type="CollisionShape2D" parent="Lluvia QuestBoard/Body" unique_id=566143216]
+position = Vector2(8, -8)
 shape = SubResource("Rect24")
 
-[node name="Interaction" type="Marker2D" parent="CityBoard" unique_id=825751954 groups=["lluvia_interactables"]]
+[node name="Interaction" type="Marker2D" parent="Lluvia QuestBoard" unique_id=825751954 groups=["lluvia_interactables"]]
 position = Vector2(0, -8)
 metadata/actor_id = "journal"
 
@@ -8532,28 +8426,6 @@ z_index = 1
 position = Vector2(0, -26)
 texture = SubResource("GlowTexture5")
 
-[node name="StreetLamp6" type="Node2D" parent="." unique_id=1535281063]
-y_sort_enabled = true
-position = Vector2(688, -64)
-
-[node name="Sprite" type="Sprite2D" parent="StreetLamp6" unique_id=1186042829]
-texture_filter = 1
-position = Vector2(0, -16)
-texture = ExtResource("27")
-
-[node name="Body" type="StaticBody2D" parent="StreetLamp6" unique_id=716348704]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Collision" type="CollisionShape2D" parent="StreetLamp6/Body" unique_id=969167615]
-position = Vector2(0, -4)
-shape = SubResource("Rect73")
-
-[node name="Glow" type="Sprite2D" parent="StreetLamp6" unique_id=1421074130]
-z_index = 1
-position = Vector2(0, -26)
-texture = SubResource("GlowTexture6")
-
 [node name="StreetLamp7" type="Node2D" parent="." unique_id=1351589502]
 y_sort_enabled = true
 position = Vector2(784, -176)
@@ -8641,28 +8513,6 @@ shape = SubResource("Rect85")
 z_index = 1
 position = Vector2(0, -26)
 texture = SubResource("GlowTexture10")
-
-[node name="StreetLamp11" type="Node2D" parent="." unique_id=551886459]
-y_sort_enabled = true
-position = Vector2(896, 304)
-
-[node name="Sprite" type="Sprite2D" parent="StreetLamp11" unique_id=100470641]
-texture_filter = 1
-position = Vector2(0, -16)
-texture = ExtResource("27")
-
-[node name="Body" type="StaticBody2D" parent="StreetLamp11" unique_id=385914562]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Collision" type="CollisionShape2D" parent="StreetLamp11/Body" unique_id=536625337]
-position = Vector2(0, -4)
-shape = SubResource("Rect88")
-
-[node name="Glow" type="Sprite2D" parent="StreetLamp11" unique_id=743848382]
-z_index = 1
-position = Vector2(0, -26)
-texture = SubResource("GlowTexture11")
 
 [node name="StreetLamp12" type="Node2D" parent="." unique_id=777580560]
 y_sort_enabled = true
@@ -8813,23 +8663,6 @@ collision_mask = 0
 position = Vector2(0, -8)
 shape = SubResource("Rect109")
 
-[node name="Planter1" type="Node2D" parent="." unique_id=757287211]
-y_sort_enabled = true
-position = Vector2(640, -64)
-
-[node name="Sprite" type="Sprite2D" parent="Planter1" unique_id=1776493000]
-texture_filter = 1
-position = Vector2(0, -24)
-texture = ExtResource("28")
-
-[node name="Body" type="StaticBody2D" parent="Planter1" unique_id=133171610]
-collision_layer = 2
-collision_mask = 0
-
-[node name="Collision" type="CollisionShape2D" parent="Planter1/Body" unique_id=1935883548]
-position = Vector2(0, -8)
-shape = SubResource("Rect110")
-
 [node name="Planter2" type="Node2D" parent="." unique_id=1307410703]
 y_sort_enabled = true
 position = Vector2(784, 48)
@@ -8966,24 +8799,6 @@ collision_mask = 0
 position = Vector2(0, -8)
 shape = SubResource("Rect118")
 
-[node name="Puddle0" type="Node2D" parent="." unique_id=835701404]
-y_sort_enabled = true
-position = Vector2(160, -272)
-
-[node name="Sprite" type="Sprite2D" parent="Puddle0" unique_id=608735628]
-texture_filter = 1
-position = Vector2(0, -16)
-texture = ExtResource("29")
-
-[node name="Puddle1" type="Node2D" parent="." unique_id=627127711]
-y_sort_enabled = true
-position = Vector2(448, 176)
-
-[node name="Sprite" type="Sprite2D" parent="Puddle1" unique_id=1697378931]
-texture_filter = 1
-position = Vector2(0, -16)
-texture = ExtResource("29")
-
 [node name="Puddle2" type="Node2D" parent="." unique_id=510667395]
 y_sort_enabled = true
 position = Vector2(704, -384)
@@ -9029,15 +8844,6 @@ texture_filter = 1
 position = Vector2(0, -16)
 texture = ExtResource("29")
 
-[node name="Puddle7" type="Node2D" parent="." unique_id=85006039]
-y_sort_enabled = true
-position = Vector2(1376, 416)
-
-[node name="Sprite" type="Sprite2D" parent="Puddle7" unique_id=1368547685]
-texture_filter = 1
-position = Vector2(0, -16)
-texture = ExtResource("29")
-
 [node name="Puddle8" type="Node2D" parent="." unique_id=1478130062]
 y_sort_enabled = true
 position = Vector2(1744, -480)
@@ -9065,15 +8871,6 @@ texture_filter = 1
 position = Vector2(0, -8)
 texture = ExtResource("30")
 
-[node name="Drain1" type="Node2D" parent="." unique_id=1114122267]
-y_sort_enabled = true
-position = Vector2(352, -560)
-
-[node name="Sprite" type="Sprite2D" parent="Drain1" unique_id=624778746]
-texture_filter = 1
-position = Vector2(0, -8)
-texture = ExtResource("30")
-
 [node name="Drain2" type="Node2D" parent="." unique_id=1470719920]
 y_sort_enabled = true
 position = Vector2(736, -368)
@@ -9097,15 +8894,6 @@ y_sort_enabled = true
 position = Vector2(1424, 192)
 
 [node name="Sprite" type="Sprite2D" parent="Drain4" unique_id=1321091507]
-texture_filter = 1
-position = Vector2(0, -8)
-texture = ExtResource("30")
-
-[node name="Drain5" type="Node2D" parent="." unique_id=759839211]
-y_sort_enabled = true
-position = Vector2(1264, 432)
-
-[node name="Sprite" type="Sprite2D" parent="Drain5" unique_id=42225816]
 texture_filter = 1
 position = Vector2(0, -8)
 texture = ExtResource("30")
