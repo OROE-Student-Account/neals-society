@@ -6,6 +6,36 @@ extends Node
 var seen_question_ids: Dictionary = {}
 var last_question_by_grade: Dictionary = {}
 
+# The area the player is in. AreaHitbox.gd sets this.
+var current_area := ""
+
+# Which questions each area asks: [grade, type]. "" means every type.
+const AREA_QUESTIONS = {
+	"Homegrown Town": [3, "Puncuation"],
+	"Prologue Park": [3, "Punctuation"],
+	"Tech Town": [3, "Puncuation"],
+	"Concave": [4, "Puncuation"],
+	"Royal Grotto": [4, "Punctuation"],
+	"Lluvia City": [3, "Vocabulary"],
+	"Concrete Jungle": [3, "Vocabulary"],
+	"Podunkville": [4, "Vocabulary"],
+	"The Heights": [4, "Vocabulary"],
+	"The Steep Pass": [3, "Syntax"],
+	"Washy Wishy": [3, "Syntax"],
+	"Grawai'i": [4, "Syntax"],
+	"Volcano": [5, ""] # "" means all types
+}
+
+# Rooms with battles that have no area box of their own.
+const ROOM_AREAS = {
+	"Castle": "Royal Grotto",
+	"PowerPlant": "Tech Town",
+	"ChiefStaticHome": "Tech Town",
+}
+
+# How often a battle asks the area's own type. The rest are the other types.
+const MAIN_TYPE_CHANCE := 0.8
+
 # Testing only: set false to keep working quest progress between editor runs.
 # Saved slots are not changed; loading one restores its saved progress.
 @export var reset_quest_progress_in_editor := true
@@ -547,7 +577,13 @@ func get_question():
 
 
 
-func get_question_by_grade(grade: int) -> Dictionary:
+func get_area_question() -> Dictionary:
+	var room: String = get_scene_manager().next_scene.get_file().get_basename()
+	var area = ROOM_AREAS.get(room, current_area)
+	var entry = AREA_QUESTIONS.get(area, [3, ""])
+	return get_question_by_grade(entry[0], entry[1])
+
+func get_question_by_grade(grade: int, main_type := "") -> Dictionary:
 	var path = "res://GrammariteData/Questions_Grade%d.json" % grade
 	var bank = load_json_file(path)
 
@@ -556,6 +592,11 @@ func get_question_by_grade(grade: int) -> Dictionary:
 		return {}
 
 	var categories = ["Vocabulary", "Syntax", "Punctuation"]
+	if main_type != "":
+		if randf() < MAIN_TYPE_CHANCE:
+			categories = [main_type]
+		else:
+			categories.erase(main_type)
 	var eligible = []
 
 	for category in categories:

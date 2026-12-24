@@ -89,7 +89,7 @@ func set_active_option():
 
 func ask_question():
 	questions = question_screen.instantiate()
-	var question = Utils.get_question_by_grade(5)
+	var question = Utils.get_area_question()
 	active_question = question.duplicate(true)
 	ans = question["Answer"]
 
