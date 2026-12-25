@@ -130,9 +130,7 @@ func talk_to(actor: String) -> void:
 				_open_menu("Harvester"); release = false
 		"craft_success": await _say("You made a Comma! Grammar and Supply shards work together in this recipe. Your first creation is recorded in the quest journal.","Crafter")
 		"shop":
-			await _say("Welcome to the Mom & Pop Shop! Books, supplies, and things to keep your adventure going.", "Shopkeeper")
-			if await _ask("Would you like to browse?",["Browse","Later"],"Shopkeeper") == 0:
-				_open_menu("Shop"); release = false
+			await _say("Welcome to Mom & Pop! Come on in, the door is right behind me.", "Shopkeeper")
 		"spelling", "spelling_partner": await _spelling()
 		"courier": await _courier()
 		"medic":
@@ -145,7 +143,7 @@ func talk_to(actor: String) -> void:
 			if not P.rally_won(): await _say("The route crew is holding the passage during the rally. Resolve the gathering at the water tower first.","Route Crew")
 		"sea_route": await _say("The water route is closed while the streets are flooding. Kom Ma-King's grandfather is still missing, too. We'll reopen it once he's home safe.","Route Crew")
 		"fan": await _say("The Lluvia Bisons are going all the way this year! I brought an umbrella for the game. Then I remembered it was indoors.","Bisons Fan")
-		"shop_sign": await _say("MOM & POP SHOP: Books, supplies, and snacks. Speak to the shopkeeper to browse.","<none>")
+		"shop_sign": await _say("MOM & POP SHOP: Books, supplies, and snacks. Come on in!","<none>")
 		"entry_sign": await _say("WELCOME TO LLUVIA CITY. Expect rain. Bring an umbrella.","<none>")
 		"bus_sign": await _say("HEIGHTS BUS: Show your bus pass to the driver to ride.","<none>")
 		"tower_sign": await _say("LLUVIA WATER TOWER: Clean water for the whole city.","<none>")

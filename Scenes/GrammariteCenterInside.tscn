@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b67xu1q3o5r1p" path="res://Assets/Decoration/Universal/Mats.png" id="3_5pw7d"]
 [ext_resource type="PackedScene" uid="uid://prw5jytjpf0n" path="res://Scenes/Machine.tscn" id="4_bidd3"]
 [ext_resource type="PackedScene" uid="uid://i70qso44vgve" path="res://Scenes/Player.tscn" id="4_oxtqq"]
+[ext_resource type="Texture2D" uid="uid://bhu3n06qut4jk" path="res://Assets/Decoration/Universal/Quest board.png" id="5_bidd3"]
 [ext_resource type="PackedScene" uid="uid://fsubo0lgcrfo" path="res://Scenes/Door.tscn" id="5_d12qb"]
 
 [sub_resource type="RectangleShape2D" id="1"]
@@ -110,11 +111,10 @@ texture = null
 
 [node name="Node2D" type="Node2D" parent="." unique_id=340670768]
 
-[node name="Shop" parent="Node2D" unique_id=310586437 instance=ExtResource("4_bidd3")]
-position = Vector2(64, 80)
-
 [node name="Quest Board" parent="Node2D" unique_id=1024986766 instance=ExtResource("4_bidd3")]
+texture_filter = 1
 position = Vector2(96, 64)
+texture = ExtResource("5_bidd3")
 
 [node name="Player" parent="Node2D" unique_id=802010568 instance=ExtResource("4_oxtqq")]
 position = Vector2(96, 128)
